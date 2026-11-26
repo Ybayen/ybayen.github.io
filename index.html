@@ -293,6 +293,7 @@
   /* WCAG 2.5.5 AAA: 44px targets without moving layout */
   .topnav a, .story { display: inline-block; padding: 10px 4px; margin: -10px -4px; }
   .fbtn { min-height: 44px; }
+  .topnav__links a[aria-current] { color: #f1c39c; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 </style>
 </head>
 <body>
@@ -695,8 +696,33 @@
         var f = b.getAttribute('data-f');
         btns.forEach(function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
         cards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-cat') === f); });
+        // Keep the filter in the link so it can be shared.
+        history.replaceState(null, '', f === 'all' ? location.pathname : '#filter-' + f);
       });
     });
+    var m = /^#filter-([a-z]+)$/.exec(location.hash);
+    var start = m && btns.filter(function (b) { return b.getAttribute('data-f') === m[1]; })[0];
+    if (start) { start.click(); document.getElementById('work-log').scrollIntoView({ behavior: 'instant' }); }
+  })();
+
+  // Top menu: mark the section on screen (aria-current plus underline, not color alone).
+  (function () {
+    var links = {};
+    document.querySelectorAll('.topnav__links a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var navFor = { about: 'about', 'what-i-do': 'about', projects: 'projects', experience: 'experience', 'work-log': 'projects', contact: 'contact' };
+    var key = null, parts = [];
+    document.querySelectorAll('main > section').forEach(function (s) { if (s.id in navFor) key = navFor[s.id]; else if (s.id === 'top') key = null; parts.push([s, key]); });
+    var current;
+    function update() {
+      var line = innerHeight * 0.35, k = null;
+      parts.forEach(function (p) { if (p[0].getBoundingClientRect().top <= line) k = p[1]; });
+      if (k === current) return;
+      current = k;
+      Object.keys(links).forEach(function (id) { if (id === k) links[id].setAttribute('aria-current', 'true'); else links[id].removeAttribute('aria-current'); });
+    }
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
   })();
 </script>
 </body>

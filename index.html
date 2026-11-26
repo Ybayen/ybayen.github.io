@@ -79,8 +79,6 @@
   .board i.on { background: var(--light-ink); transform: none; opacity: 1; }
   .board.moved i.on { background: var(--light-accent); }
   .board-key { font-size: var(--sc-t-sm); color: var(--light-soft); }
-  .tally { font-family: var(--sc-font-display); font-weight: 800; font-size: var(--sc-t-3xl); letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .tally small { font-family: var(--sc-font-text); font-weight: 500; font-size: var(--sc-t-base); letter-spacing: 0; color: var(--light-soft); margin-left: var(--sc-2); }
 
   /* Close: the fixed side owns the screen. */
   .close .fixed .side { left: var(--sc-gutter); right: var(--sc-gutter); max-width: none; display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--sc-7) var(--sc-9); align-content: center; }
@@ -123,8 +121,6 @@
     .scale span { font-size: var(--sc-t-sm); }
     .facts { gap: var(--sc-3) var(--sc-5); margin-top: var(--sc-2); }
     .facts strong { font-size: var(--sc-t-lg); }
-    .tally { font-size: var(--sc-t-2xl); }
-    .tally small { display: block; margin: 4px 0 0; font-size: var(--sc-t-sm); }
     .board { gap: 4px; max-width: none; }
     .divider { inset: 0 0 auto 0; height: 0; width: auto; }
     .divider::before { inset: -1px 0 auto 0; height: 2px; width: auto; }
@@ -265,7 +261,6 @@
     .found h2 { font-size: clamp(1.6rem, 1rem + 2vw, 2.4rem); }
     .found p { font-size: var(--sc-t-sm); }
     .big { font-size: clamp(3rem, 1.4rem + 6vw, 7rem); }
-    .tally { font-size: clamp(2rem, 1rem + 3vw, 3.4rem); }
     .board { max-width: 26rem; gap: 4px; }
     .fix-line { padding-top: var(--sc-2); margin-top: var(--sc-1) !important; }
   }
@@ -276,8 +271,6 @@
     .scale strong { font-size: 1.5rem; }
     .scale--words strong { font-size: 1.3rem; }
     .scale span { font-size: var(--sc-t-xs); }
-    .tally { font-size: var(--sc-t-xl); }
-    .tally small { font-size: var(--sc-t-xs); }
     .board { gap: 3px; }
     .board-key { display: none; }
     .fix-line { padding-top: var(--sc-2); margin-top: 0 !important; }
@@ -294,6 +287,22 @@
   .topnav a, .story { display: inline-block; padding: 10px 4px; margin: -10px -4px; }
   .fbtn { min-height: 44px; }
   .topnav__links a[aria-current] { color: #f1c39c; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  /* Featured project rows. */
+  .proj .row h3 { font-size: var(--sc-t-xl); font-weight: 800; line-height: 1.15; margin-top: var(--sc-3); max-width: 22ch; }
+  .proj .pm-tags { margin-top: var(--sc-3) !important; }
+  .proj .log-r .proj-num { font-size: var(--sc-t-base); color: var(--light-soft); margin-bottom: var(--sc-4); }
+  .proj .proj-num strong { display: block; font-family: var(--sc-font-display); font-weight: 800; font-size: clamp(2.6rem, 1.6rem + 3vw, 4.5rem); line-height: 1; letter-spacing: -0.04em; color: var(--light-ink); }
+  .proj .board { margin-bottom: var(--sc-4); max-width: 30rem; }
+  .proj .board i { transform: none; opacity: 1; background: var(--light-ink); }
+  .proj .handoffs { margin-bottom: var(--sc-4); }
+  .proj .handoffs b { color: var(--light-ink); margin-right: var(--sc-2); }
+  .proj .fix-line { font-size: var(--sc-t-base); }
+  .proj .log-r { padding-top: var(--sc-7); padding-bottom: var(--sc-7); }
+  .proj .log-l { padding-top: var(--sc-7); }
+  /* Headshot above the name in the hero. */
+  .headshot { display: block; width: clamp(88px, 4rem + 4vw, 136px); height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 22%; border-radius: 50%; border: 3px solid var(--sc-accent); margin-bottom: var(--sc-4); }
+  @media (max-height: 720px) { .headshot { width: 72px; margin-bottom: var(--sc-2); } }
+  @media (max-width: 760px) { .headshot { position: absolute; top: 0; right: 0; width: 64px; margin: 0; border-width: 2px; } }
 </style>
 </head>
 <body>
@@ -321,6 +330,7 @@
     <div data-sc-stage>
       <div class="found w46">
         <div class="side" data-sc-cue="0 1 0 0.2">
+          <img class="headshot" src="headshot.jpg" width="480" height="603" alt="Yosef Bayen">
           <h1 class="hero-name" data-sc-kinetic="lines">Yosef Bayen</h1>
           <p class="hero-title">Project Manager, PMP</p>
           <p>Project manager with 7+ years across software releases, construction and IT installations.</p>
@@ -390,109 +400,32 @@
     </div>
   </section>
 
-  <!-- Intro to the featured projects, so the split format explains itself. -->
-  <section class="log log--half log--intro" id="projects" data-sc-act="flow" aria-labelledby="feat-h">
+  <!-- Featured projects: plain rows, problem on the left, solution and result on the right, all visible at once. -->
+  <section class="log proj" id="projects" data-sc-act="flow" aria-labelledby="feat-h">
     <div class="log-head">
       <div class="log-l"><h2 id="feat-h">Featured projects</h2></div>
-      <div class="log-r"><p class="lead-in">Four projects from my current job and my IT installation work, shown side by side: the problem on the left, the solution and the result on the right. Scroll to move through them.</p></div>
+      <div class="log-r"><p class="lead-in">Four projects from my current job and my IT installation work. Each one shows the problem, then the solution and the result.</p></div>
     </div>
-  </section>
 
-  <!-- Release delivery: the day job, led through influence. -->
-  <section id="work" data-sc-act="pin" data-sc-span="2.0" data-ticket aria-label="Release delivery">
-    <div data-sc-stage>
-      <div class="found w40">
-        <div class="side" data-sc-cue="0 1 0 0.2">
-          <div class="when"><span>Games Global, 2023 to now</span><span class="status">Problem</span></div>
-          <p class="pm-tags">Release management, stakeholder management</p>
-          <h2 class="problem">About 1,000 launches a year, and none of the teams report to me.</h2>
-          <p>Every launch needs development, operations, testing and outside vendors to line up on the same date.</p>
-        </div>
-      </div>
-      <div class="fixed">
-        <div class="side">
-          <div data-sc-cue="0.04 1 0.12 0.2"><span class="big big--sm">~1,000</span></div>
-          <p class="big-label" data-sc-cue="0.1 1 0.12 0.2">planned go-lives a year.</p>
-          <p class="fix-line" data-sc-cue="0.46 1 0.12 0.2"><b>Decision:</b> I own the release calendar and every launch date, and report to the Head of US Delivery. I keep the teams lined up through planning, sprint meetings and the team request desk.</p>
-          <p class="fix-line fix-line--2" data-sc-cue="0.58 1 0.12 0.2"><b>Result:</b> 12 enterprise clients across 7 regulated U.S. and Canadian markets, with about 1,000 planned go-lives a year across 346 products.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    <article class="row" data-sc-in>
+      <div class="log-l"><span class="when">Games Global, 2023 to now</span><p class="pm-tags">Release management, stakeholder management</p><h3>About 1,000 launches a year, and none of the teams report to me.</h3><p>Every launch needs development, operations, testing and outside vendors to line up on the same date.</p></div>
+      <div class="log-r"><p class="proj-num"><strong>~1,000</strong> planned go-lives a year</p><p class="fix-line"><b>Decision:</b> I own the release calendar and every launch date, and report to the Head of US Delivery. I keep the teams lined up through planning, sprint meetings and the team request desk.</p><p class="fix-line fix-line--2"><b>Result:</b> 12 enterprise clients across 7 regulated U.S. and Canadian markets, with about 1,000 planned go-lives a year across 346 products.</p></div>
+    </article>
 
-  <!-- A4 PEAK: the launch board fills to 65. Largest span on the page. -->
-  <section data-sc-act="pin" data-sc-span="3.4" data-ticket data-launch aria-label="New market launch">
-    <div data-sc-stage>
-      <div class="found w34">
-        <div class="side" data-sc-cue="0 1 0 0.2">
-          <div class="when"><span>Games Global, Aug to Sep 2026</span><span class="status">Problem</span></div>
-          <p class="pm-tags">Go-live planning, resource scheduling</p>
-          <h2 class="problem">Launching a new regulated state, with no test system.</h2>
-          <p>Every game had to be live and tracked before launch day, with no place to rehearse. Then the launch date moved.</p>
-        </div>
-      </div>
-      <div class="fixed">
-        <div class="side">
-          <p class="tally" data-sc-cue="0.02 1 0.1 0.2"><span id="tally">65</span><small>of 65 game installs scheduled</small></p>
-          <div class="board" id="board" data-sc-cue="0.02 1 0.1 0.2" role="img" aria-label="65 game installs, scheduled across 4 engineers in 5 working days"></div>
-          <p class="board-key" data-sc-cue="0.02 1 0.1 0.2">Each square is one game install. They fill in as you scroll.</p>
-          <p class="fix-line" data-sc-cue="0.62 1 0.1 0.2"><b>Decision:</b> I set the standard every ticket followed, then planned and sequenced all 65 installs up front across 4 engineers in 5 working days.</p>
-          <p class="fix-line fix-line--2" data-sc-cue="0.72 1 0.1 0.2"><b>Result:</b> when the launch date moved, I re-planned and checked all 65 due dates. I then turned the setup into 4 reusable scripts for that market. <a class="story" href="case-market-launch.html" aria-label="Read the full story: new state launch">Read the full story</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
+    <article class="row" data-sc-in>
+      <div class="log-l"><span class="when">Games Global, Aug to Sep 2026</span><p class="pm-tags">Go-live planning, resource scheduling</p><h3>Launching a new regulated state, with no test system.</h3><p>Every game had to be live and tracked before launch day, with no place to rehearse. Then the launch date moved.</p></div>
+      <div class="log-r"><p class="proj-num"><strong>65</strong> game installs across 4 engineers in 5 working days</p><div class="board" id="board" role="img" aria-label="65 game installs, scheduled across 4 engineers in 5 working days"></div><p class="fix-line"><b>Decision:</b> I set the standard every ticket followed, then planned and sequenced all 65 installs up front across 4 engineers in 5 working days.</p><p class="fix-line fix-line--2"><b>Result:</b> when the launch date moved, I re-planned and checked all 65 due dates. I then turned the setup into 4 reusable scripts for that market. <a class="story" href="case-market-launch.html" aria-label="Read the full story: new state launch">Read the full story</a></p></div>
+    </article>
 
+    <article class="row" data-sc-in>
+      <div class="log-l"><span class="when">Games Global, June 2026</span><p class="pm-tags">Incident management, risk mitigation</p><h3>The automations reported healthy while failing.</h3><p>The health check only confirmed that a job ran, not that it did the right work. One scheduling job was doing nothing while the dashboard stayed green.</p></div>
+      <div class="log-r"><p class="proj-num"><strong>350</strong> hidden errors, failures and crashes in the logs</p><p class="fix-line"><b>Decision:</b> I paused every automation rather than let silent failures keep running, checked all 16 programs, and fixed the riskiest first.</p><p class="fix-line fix-line--2"><b>Result:</b> a daily health check now runs with the automations. <a class="story" href="case-automation-suite.html" aria-label="Read the full story: game update automation">Read the full story</a></p></div>
+    </article>
 
-  <!-- Automation health: hidden failures. -->
-  <section data-sc-act="pin" data-sc-span="2.0" data-ticket aria-label="Automation health">
-    <div data-sc-stage>
-      <div class="found w30">
-        <div class="side" data-sc-cue="0 1 0 0.2">
-          <div class="when"><span>Games Global, June 2026</span><span class="status">Problem</span></div>
-          <p class="pm-tags">Incident management, risk mitigation</p>
-          <h2 class="problem">The automations reported healthy while failing.</h2>
-          <p>The health check only confirmed that a job ran, not that it did the right work. One scheduling job was doing nothing while the dashboard stayed green.</p>
-        </div>
-      </div>
-      <div class="fixed">
-        <div class="side">
-          <div data-sc-cue="0.04 1 0.12 0.2"><span class="big" data-sc-count="0 350" data-sc-count-at="0.08 0.42">350</span></div>
-          <p class="big-label" data-sc-cue="0.1 1 0.12 0.2">hidden errors, failures and crashes in the logs.</p>
-          <p class="fix-line" data-sc-cue="0.46 1 0.12 0.2"><b>Decision:</b> I paused every automation rather than let silent failures keep running, checked all 16 programs, and fixed the riskiest first.</p>
-          <p class="fix-line fix-line--2" data-sc-cue="0.58 1 0.12 0.2"><b>Result:</b> a daily health check now runs with the automations. <a class="story" href="case-automation-suite.html" aria-label="Read the full story: game update automation">Read the full story</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Primeview: factory-to-site installations. -->
-  <section data-sc-act="pin" data-sc-span="2.0" data-ticket aria-label="AV installation coordination">
-    <div data-sc-stage>
-      <div class="found w30">
-        <div class="side" data-sc-cue="0 1 0 0.2">
-          <div class="when"><span>Primeview USA, 2019 to 2021</span><span class="status">Problem</span></div>
-          <p class="pm-tags">Logistics, dependency management</p>
-          <h2 class="problem">Every install depended on five handoffs.</h2>
-          <p>Factory, delivery, engineer travel, site readiness and building security all had to line up on the same day.</p>
-        </div>
-      </div>
-      <div class="fixed">
-        <div class="side">
-          <div data-sc-reveal="left" data-sc-reveal-at="0.06 0.4">
-            <div class="scale scale--words">
-              <strong>Factory</strong><span>ship dates tracked</span>
-              <strong>Delivery</strong><span>materials scheduled to site</span>
-              <strong>Travel</strong><span>engineer flights booked</span>
-              <strong>Readiness</strong><span>site dependencies closed</span>
-              <strong>Access</strong><span>security cleared</span>
-            </div>
-          </div>
-          <p class="fix-line" data-sc-cue="0.46 1 0.12 0.2"><b>Decision:</b> I confirmed each site was ready before releasing equipment or booking travel, rather than flying crews in on the original date.</p>
-          <p class="fix-line fix-line--2" data-sc-cue="0.58 1 0.12 0.2"><b>Result:</b> video display, cabling and integration installs for high-profile clients, coordinated from design through deployment. <a class="story" href="case-av-deployment.html" aria-label="Read the full story: display installations">Read the full story</a></p>
-        </div>
-      </div>
-    </div>
+    <article class="row" data-sc-in>
+      <div class="log-l"><span class="when">Primeview USA, 2019 to 2021</span><p class="pm-tags">Logistics, dependency management</p><h3>Every install depended on five handoffs.</h3><p>Factory, delivery, engineer travel, site readiness and building security all had to line up on the same day.</p></div>
+      <div class="log-r"><ul class="handoffs"><li><b>Factory</b> ship dates tracked</li><li><b>Delivery</b> materials scheduled to site</li><li><b>Travel</b> engineer flights booked</li><li><b>Readiness</b> site dependencies closed</li><li><b>Access</b> security cleared</li></ul><p class="fix-line"><b>Decision:</b> I confirmed each site was ready before releasing equipment or booking travel, rather than flying crews in on the original date.</p><p class="fix-line fix-line--2"><b>Result:</b> video display, cabling and integration installs for high-profile clients, coordinated from design through deployment. <a class="story" href="case-av-deployment.html" aria-label="Read the full story: display installations">Read the full story</a></p></div>
+    </article>
   </section>
 
   <!-- Experience and education: every job, in the original site's order. -->
@@ -605,36 +538,24 @@
 <script>
   ScrollCraft.mount(document.body);
 
-  // Signature move: each fixed problem closes its ticket and tips the balance.
-  // The divider moves toward Found as tickets close, ending at 30% (clear of the text columns) whatever the slide count, then the close sweeps it off.
+  // The divider starts at 50% in the hero and settles at 30% (the column edge) once past it,
+  // then the close sweeps it off.
   (function () {
     var root = document.documentElement;
-    var tickets = Array.prototype.slice.call(document.querySelectorAll('[data-ticket]'));
     var closeAct = document.querySelector('[data-close]');
-    var launch = document.querySelector('[data-launch]');
     var board = document.getElementById('board');
-    var tally = document.getElementById('tally');
     var divider = document.querySelector('.divider');
     var hero = document.querySelector('[data-sc-act]');
     var logSecs = Array.prototype.slice.call(document.querySelectorAll('.log'));
     var small = matchMedia('(max-width: 760px)');
-    var TOTAL = 65, blocks = [];
-    for (var i = 0; i < TOTAL; i++) { var b = document.createElement('i'); board.appendChild(b); blocks.push(b); }
+    for (var i = 0; i < 65; i++) board.appendChild(document.createElement('i'));
 
     function p(el) { return parseFloat(el.style.getPropertyValue('--sc-p')) || 0; }
     function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-    var last = '', lastN = -1, cur = 50, target = 50;
+    var cur = 50;
 
     function frame() {
-      var closed = 0;
-      tickets.forEach(function (t) {
-        // A ticket closes once its fix line is showing, and stays closed once passed.
-        var done = p(t) > 0.55 || t.getBoundingClientRect().bottom < innerHeight * 0.5;
-        t.classList.toggle('is-closed', done);
-        var st = t.querySelector('.status'); if (st) st.textContent = done ? 'Solved' : 'Problem';
-        if (done) closed++;
-      });
-      target = 50 - 20 * closed / tickets.length;
+      var target = hero.getBoundingClientRect().bottom > innerHeight * 0.5 ? 50 : 30;
       cur += (target - cur) * 0.12;
       var split = cur;
       if (closeAct.getBoundingClientRect().top < innerHeight) split *= 1 - ease(Math.min(p(closeAct) / 0.28, 1));
@@ -646,15 +567,6 @@
       divider.style.transform = small.matches
         ? 'translate3d(0,' + (split / 100 * innerHeight).toFixed(1) + 'px,0)'
         : 'translate3d(' + (split / 100 * innerWidth).toFixed(1) + 'px,0,0)';
-
-      // Peak: blocks land between 8% and 60% of the act, then recolour on the date move.
-      var lp = p(launch), passed = launch.getBoundingClientRect().bottom < 0;
-      var n = passed ? TOTAL : Math.round(Math.max(0, Math.min(1, (lp - 0.08) / 0.52)) * TOTAL);
-      if (n !== lastN) {
-        for (var k = 0; k < TOTAL; k++) blocks[k].classList.toggle('on', k < n);
-        tally.textContent = n; lastN = n;
-      }
-      board.classList.toggle('moved', lp > 0.7 || passed);
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);

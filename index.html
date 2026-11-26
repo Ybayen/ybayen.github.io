@@ -538,8 +538,8 @@
 <script>
   ScrollCraft.mount(document.body);
 
-  // The divider starts at 50% in the hero and settles at 30% (the column edge) once past it,
-  // then the close sweeps it off.
+  // The divider sits on each section's column edge: 50% for the hero and the half-split sections
+  // (About, What I do), 30% once a full log section reaches mid-screen; then the close sweeps it off.
   (function () {
     var root = document.documentElement;
     var closeAct = document.querySelector('[data-close]');
@@ -547,6 +547,7 @@
     var divider = document.querySelector('.divider');
     var hero = document.querySelector('[data-sc-act]');
     var logSecs = Array.prototype.slice.call(document.querySelectorAll('.log'));
+    var wideLogs = Array.prototype.slice.call(document.querySelectorAll('.log:not(.log--half)'));
     var small = matchMedia('(max-width: 760px)');
     for (var i = 0; i < 65; i++) board.appendChild(document.createElement('i'));
 
@@ -555,7 +556,7 @@
     var cur = 50;
 
     function frame() {
-      var target = hero.getBoundingClientRect().bottom > innerHeight * 0.5 ? 50 : 30;
+      var target = wideLogs.some(function (el) { return el.getBoundingClientRect().top < innerHeight * 0.5; }) ? 30 : 50;
       cur += (target - cur) * 0.12;
       var split = cur;
       if (closeAct.getBoundingClientRect().top < innerHeight) split *= 1 - ease(Math.min(p(closeAct) / 0.28, 1));

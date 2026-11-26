@@ -90,27 +90,27 @@
       <li><b>PM focus:</b> data quality audit, scope definition, quality control, root cause analysis</li>
     </ul>
     <section>
-      <h2>The situation: root cause analysis</h2>
+      <h2>The situation</h2>
       <p>The tracking board looked current, but it was not. The automation that filled it set each item's status once, when the item was created, and never refreshed it. Old statuses showed as if they were current.</p>
       <p>I had found a related problem in August 2026. When a game was reclassified as an exclusive deal, its original tracking record stayed open forever. The same delivery showed up twice.</p>
     </section>
     <section>
-      <h2>What I owned: the data quality audit</h2>
+      <h2>What I owned</h2>
       <p>I owned this audit, from the first question to the last fix. I raised that question myself in September 2026: did the automation keep the board accurate?</p>
     </section>
     <section>
-      <h2>The decision: scope definition</h2>
+      <h2>The decision: the whole board, not a sample</h2>
       <p>I checked the whole board rather than a sample. That meant every item and every smaller task in all nine sections, each compared against the current status of its ticket.</p>
       <p>For duplicates, I tested the detection rule against every current record rather than a few hand-picked examples, before removing anything.</p>
     </section>
     <section>
-      <h2>How I ran it: quality control</h2>
+      <h2>How I ran it</h2>
       <ul>
         <li>I set one rule for every change: no change without a second review.</li>
         <li>I sequenced the work: compare, fix after a second review, review my own fixes, then re-check the live ticket status.</li>
         <li>I required a second review of my own fixes. It caught 114 wrong updates of mine, and I undid every one.</li>
         <li>On the re-check, I moved 57 more items up to the status they had reached and gave 77 items with no date the correct label.</li>
-        <li>I traced the duplicates to the automation that keeps the board in step with the tickets. I then wrote a rule to spot them, meaning a check that flags two records for the same delivery.</li>
+        <li>I traced the duplicates to the automation that keeps the board in step with the tickets. I then wrote a check that flags two records for the same delivery.</li>
       </ul>
     </section>
     <section>
@@ -120,7 +120,7 @@
         <li>114 of my own wrong updates were found and undone.</li>
         <li>57 more items moved up to their correct status, and 77 items with no date were re-labelled correctly.</li>
         <li>The duplicate check covered 2,130 records and found 29 duplicates, with 0 records flagged by mistake.</li>
-        <li>After a second review, I cancelled 25 duplicate records, plus 37 child records (smaller records attached to a main one) and 3 leftover tickets with nothing linked to them.</li>
+        <li>After a second review, I cancelled 25 duplicate records, plus 37 child records and 3 leftover tickets with nothing linked to them.</li>
         <li>These are counts of fixes and checks. I did not measure what changed for the people using the board.</li>
       </ul>
     </section>
@@ -137,12 +137,12 @@
     </section>
     <section>
       <h2>Tools</h2>
-      <p>I wrote the checks in Python. I used the project board's API and the work-tracking system's API. An API is a way for programs to read and update a system directly.</p>
+      <p>I wrote the checks in Python. I used the project board's API and the work-tracking system's API.</p>
     </section>
   </article>
 </main>
 <footer class="next">
-  <h2>Want the full story?</h2>
+  <h2>Contact</h2>
   <div class="links">
     <a class="btn btn--solid" href="mailto:ybayen12@gmail.com">Email Yosef</a>
     <a class="btn" href="Yosef-Bayen-Resume.pdf" download>Download resume</a>

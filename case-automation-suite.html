@@ -72,23 +72,23 @@
       <li><b>Scope:</b> 24 automated jobs across Jira and Monday.com</li>
       <li><b>PM focus:</b> process automation, issue containment, root cause analysis, risk mitigation, quality control</li>
     </ul>
-    <section><h2>The situation</h2><p>Game updates depended on people doing every step by hand. Each new game version had to become tickets, tasks in a tracking system, for every market. Each ticket then had to be scheduled, linked to related work, tracked on a project board and reported back to the person who asked. Automating that created a bigger risk: a job could fail quietly while the dashboard said all was well.</p></section>
-    <section><h2>What I owned: process automation</h2><p>I owned the automation of the update process, from request to close-out, and the audit that checked whether it did. I designed and built the automations myself, writing the code with help from AI tools.</p></section>
-    <section><h2>The decision: issue containment</h2><p>When I found a scheduling job doing nothing while the dashboard showed it as healthy, I paused all the automations rather than let silent failures keep running on the live pipeline. "Healthy" only meant "ran without crashing". It did not mean the job had done its work.</p><p>I also left rescheduling clashes to people rather than automate them. When two pieces of work clash, choosing which moves is a judgement call, not a rule.</p></section>
-    <section><h2>How I ran it: risk mitigation and controls</h2><ul>
-      <li><b>Built the base.</b> I built 24 automated jobs in Python, a programming language. They run on a schedule and connect to Jira, our ticket system, and Monday.com, our project board. They took over creating tickets, scheduling, linking, updating the board, tracking status and replying to the people who made requests.</li>
-      <li><b>Joined it into one flow.</b> In June 2026 I built one automation that handles every step of a game update, from start to finish. It runs twice each weekday. For monitoring and control, a control screen on my own machine shows the work in progress, the calendar, the automations and alerts. It records every action and checks itself each time it starts.</li>
+    <section><h2>The situation</h2><p>Game updates depended on people doing every step by hand. Each new game version had to become tickets for every market. Each ticket then had to be scheduled, linked to related work, tracked on a project board and reported back to the person who asked. Automating that created a bigger risk: a job could fail quietly while the dashboard said all was well.</p></section>
+    <section><h2>What I owned</h2><p>I owned the automation of the update process, from request to close-out, and the audit that checked whether it did. I designed and built the automations myself, writing the code with help from AI tools.</p></section>
+    <section><h2>The decision</h2><p>When I found a scheduling job doing nothing while the dashboard showed it as healthy, I paused all the automations rather than let silent failures keep running on the live pipeline. "Healthy" only meant "ran without crashing". It did not mean the job had done its work.</p><p>I also left rescheduling clashes to people rather than automate them. When two pieces of work clash, choosing which moves is a judgement call, not a rule.</p></section>
+    <section><h2>How I ran it</h2><ul>
+      <li><b>Built the base.</b> I built 24 automated jobs in Python. They run on a schedule and connect to Jira and Monday.com. They took over creating tickets, scheduling, linking, updating the board, tracking status and replying to the people who made requests.</li>
+      <li><b>Joined it into one flow.</b> In June 2026 I built one automation that handles every step of a game update, from start to finish. It runs twice each weekday. A control screen on my own machine shows the work in progress, the calendar, the automations and alerts. It records every action and checks itself each time it starts.</li>
       <li><b>Set a trust control.</b> I built a view-only mode so a reviewing team could trust the system without running it.</li>
-      <li><b>Ran the audit.</b> I checked all 16 programs and, through root cause analysis, grouped the problems into three kinds of bug: errors counted as success, names matched too loosely, and failed work marked as done. I prioritized the riskiest programs and fixed them first.</li>
+      <li><b>Ran the audit.</b> I checked all 16 programs and grouped the problems into three kinds of bug: errors counted as success, names matched too loosely, and failed work marked as done. I prioritized the riskiest programs and fixed them first.</li>
       <li><b>Added safeguards.</b> I added a daily health check, and safeguards against duplicate tickets in 7 processes.</li>
       <li><b>Cleaned up leftovers.</b> I cleaned up 1,220 leftover tickets with nothing linked to them. An older automatic rule built into the tool had left them behind.</li>
       <li><b>Closed finished work automatically.</b> In July 2026 I launched an automation that closes out finished work. Its first real run moved 21 records, and I checked each one.</li>
-      <li><b>Fixed the cause.</b> In August 2026 I found 7 games with 28 duplicate tickets. 11 of them were scheduled in the wrong order, a release management risk: an older version of the game would go out last. I cancelled all 28 and checked them. As a process improvement, I then changed the automation so it cancels the old ticket itself and moves its date to the new one.</li>
+      <li><b>Fixed the cause.</b> In August 2026 I found 7 games with 28 duplicate tickets. 11 of them were scheduled in the wrong order: an older version of the game would go out last. I cancelled all 28 and checked them. I then changed the automation so it cancels the old ticket itself and moves its date to the new one.</li>
     </ul></section>
     <section><h2>The result</h2><ul>
       <li>The audit surfaced 170 error messages, 165 failure messages and 15 crash reports that had been hidden in the system's logs.</li>
       <li>1,220 leftover tickets cleaned up, and 28 duplicate tickets cancelled.</li>
-      <li>Quality control: a second close-out run checked 520 child items, smaller tasks that sit under a main item, and closed 170, with 0 errors.</li>
+      <li>A second close-out run checked 520 child items and closed 170, with 0 errors.</li>
       <li>A daily health check now runs on the schedule alongside the automations.</li>
       <li>Rescheduling clashes stay with people, by design.</li>
     </ul></section>
@@ -104,7 +104,7 @@
   </article>
 </main>
 <footer class="next">
-  <h2>Want the full story?</h2>
+  <h2>Contact</h2>
   <div class="links">
     <a class="btn btn--solid" href="mailto:ybayen12@gmail.com">Email Yosef</a>
     <a class="btn" href="Yosef-Bayen-Resume.pdf" download>Download resume</a>

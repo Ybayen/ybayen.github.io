@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Automating game updates, then catching silent failures | Yosef Bayen</title>
-<meta name="description" content="I designed and built 24 automated jobs that send game updates out to each market on a schedule, then checked them all when I found one failing quietly while the dashboard showed it as healthy.">
+<title>Automating game updates, and catching a silent failure before go-live | Yosef Bayen</title>
+<meta name="description" content="I designed and built 24 automated jobs that send game updates out to each market on a schedule, then checked them all before go-live when I found one failing quietly while the dashboard showed it as healthy.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Automating game updates | Yosef Bayen">
-<meta property="og:description" content="I designed and built 24 automated jobs that send game updates out to each market on a schedule, then checked them all when I found one failing quietly while the dashboard showed it as healthy.">
+<meta property="og:description" content="I designed and built 24 automated jobs that send game updates out to each market on a schedule, then checked them all before go-live when I found one failing quietly while the dashboard showed it as healthy.">
 <meta property="og:url" content="https://ybayen12-beep.github.io/case-automation-suite.html">
 <meta property="og:image" content="https://ybayen12-beep.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -33,8 +33,8 @@
   <section class="case-hero">
     <div class="problem">
       <p class="meta"><span>2025 to 2026 (audit in June 2026)</span><span><b>Role:</b> Project Manager, designer and builder of the automations</span><span>Games Global</span></p>
-      <h1>I automated how game updates reach each market, then paused it all when its health reports proved false</h1>
-      <p>I owned the move from hand-made tickets to automated ones for every market. When a job failed quietly while the dashboard said all was well, I stopped everything and checked every program.</p>
+      <h1>I automated how game updates reach each market, and caught a silent failure before the automations went live</h1>
+      <p>I owned the move from hand-made tickets to automated ones for every market. When I found a job failing quietly while the dashboard said all was well, I paused everything before anything went live, checked every program and planned the fixes.</p>
     </div>
     <div class="result">
       <div class="figures">
@@ -74,7 +74,7 @@
     </ul>
     <section><h2>The situation</h2><p>Game updates depended on people doing every step by hand. Each new game version had to become tickets for every market. Each ticket then had to be scheduled, linked to related work, tracked on a project board and reported back to the person who asked. Automating that created a bigger risk: a job could fail quietly while the dashboard said all was well.</p></section>
     <section><h2>What I owned</h2><p>I owned the automation of the update process, from request to close-out, and the audit that checked whether it did. I designed and built the automations myself, writing the code with help from AI tools.</p></section>
-    <section><h2>The decision</h2><p>When I found a scheduling job doing nothing while the dashboard showed it as healthy, I paused all the automations rather than let silent failures keep running on the live pipeline. "Healthy" only meant "ran without crashing". It did not mean the job had done its work.</p><p>I also left rescheduling clashes to people rather than automate them. When two pieces of work clash, choosing which moves is a judgement call, not a rule.</p></section>
+    <section><h2>The decision</h2><p>When I found a scheduling job doing nothing while the dashboard showed it as healthy, I paused all the automations before they went live, rather than let a silent failure reach the live pipeline. "Healthy" only meant "ran without crashing". It did not mean the job had done its work.</p><p>I also left rescheduling clashes to people rather than automate them. When two pieces of work clash, choosing which moves is a judgement call, not a rule.</p></section>
     <section><h2>How I ran it</h2><ul>
       <li><b>Built the base.</b> I built 24 automated jobs in Python. They run on a schedule and connect to Jira and Monday.com. They took over creating tickets, scheduling, linking, updating the board, tracking status and replying to the people who made requests.</li>
       <li><b>Joined it into one flow.</b> In June 2026 I built one automation that handles every step of a game update, from start to finish. It runs twice each weekday. A control screen on my own machine shows the work in progress, the calendar, the automations and alerts. It records every action and checks itself each time it starts.</li>

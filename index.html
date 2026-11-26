@@ -606,7 +606,7 @@
   ScrollCraft.mount(document.body);
 
   // Signature move: each fixed problem closes its ticket and tips the balance.
-  // The divider moves 6% toward Found per closed ticket, then the close sweeps it off.
+  // The divider moves toward Found as tickets close, ending at 30% (clear of the text columns) whatever the slide count, then the close sweeps it off.
   (function () {
     var root = document.documentElement;
     var tickets = Array.prototype.slice.call(document.querySelectorAll('[data-ticket]'));
@@ -634,7 +634,7 @@
         var st = t.querySelector('.status'); if (st) st.textContent = done ? 'Solved' : 'Problem';
         if (done) closed++;
       });
-      target = 50 - 4 * closed;
+      target = 50 - 20 * closed / tickets.length;
       cur += (target - cur) * 0.12;
       var split = cur;
       if (closeAct.getBoundingClientRect().top < innerHeight) split *= 1 - ease(Math.min(p(closeAct) / 0.28, 1));

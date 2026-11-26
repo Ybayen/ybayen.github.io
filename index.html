@@ -21,13 +21,13 @@
 <link rel="stylesheet" href="scrollcraft.css">
 <style>
   :root {
-    --sc-canvas: #172630;  --sc-surface: #1f3340;
-    --sc-ink: #e6ecee;     --sc-ink-soft: #a3b4bb;
-    --sc-accent: #f0a23a;  --sc-accent-ink: #172630;
+    --sc-canvas: #0e1c1b;  --sc-surface: #16302d;
+    --sc-ink: #ece8dd;     --sc-ink-soft: #93a7a0;
+    --sc-accent: #f1c39c;  --sc-accent-ink: #0e1c1b;
     --sc-font-display: "Bricolage Grotesque", system-ui, sans-serif;
     --sc-font-text: "IBM Plex Sans", system-ui, sans-serif;
 
-    --light: #edf1ea; --light-ink: #14212a; --light-soft: #4a5a60; --light-accent: #8a5200;
+    --light: #16302d; --light-ink: #ece8dd; --light-soft: #93a7a0; --light-accent: #f1c39c;
     --split: 50;
   }
 
@@ -184,17 +184,17 @@
   }
 
   /* Top menu: name, sections, resume and contact, always one tap away. */
-  .topnav { position: fixed; inset: 0 0 auto 0; z-index: calc(var(--sc-z-chrome) + 1); display: flex; justify-content: space-between; align-items: center; gap: var(--sc-4); padding: 0 var(--sc-gutter); height: 3.25rem; background: color-mix(in oklab, var(--sc-canvas) 94%, transparent); color: #e6ecee; font-size: var(--sc-t-sm); border-bottom: 1px solid color-mix(in oklab, #e6ecee 14%, transparent); }
+  .topnav { position: fixed; inset: 0 0 auto 0; z-index: calc(var(--sc-z-chrome) + 1); display: flex; justify-content: space-between; align-items: center; gap: var(--sc-4); padding: 0 var(--sc-gutter); height: 3.25rem; background: color-mix(in oklab, var(--sc-canvas) 94%, transparent); color: #ece8dd; font-size: var(--sc-t-sm); border-bottom: 1px solid color-mix(in oklab, #ece8dd 14%, transparent); }
   .topnav a { text-decoration: none; color: inherit; }
-  .topnav a:hover { color: #f0a23a; }
+  .topnav a:hover { color: #f1c39c; }
   .topnav__name { font-weight: 600; }
   .topnav__links { display: flex; gap: var(--sc-5); }
-  .topnav a:focus-visible { outline: 3px solid #f0a23a; outline-offset: 3px; }
+  .topnav a:focus-visible { outline: 3px solid #f1c39c; outline-offset: 3px; }
   .hero-cta { display: flex; flex-wrap: wrap; gap: var(--sc-3); margin-top: var(--sc-3); }
-  .hbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sc-4); border-radius: var(--sc-r-sm); border: 2px solid #f0a23a; color: #e6ecee; font-weight: 600; text-decoration: none; font-size: var(--sc-t-sm); }
-  .hbtn--solid { background: #f0a23a; color: #172630; }
-  .hbtn:hover { background: #e6ecee; border-color: #e6ecee; color: #172630; }
-  .hbtn:focus-visible { outline: 3px solid #f0a23a; outline-offset: 3px; }
+  .hbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sc-4); border-radius: var(--sc-r-sm); border: 2px solid #f1c39c; color: #ece8dd; font-weight: 600; text-decoration: none; font-size: var(--sc-t-sm); }
+  .hbtn--solid { background: #f1c39c; color: #0e1c1b; }
+  .hbtn:hover { background: #ece8dd; border-color: #ece8dd; color: #0e1c1b; }
+  .hbtn:focus-visible { outline: 3px solid #f1c39c; outline-offset: 3px; }
   @media (max-width: 760px) {
     .topnav { height: 2.75rem; }
     .side { padding-top: 0; }
@@ -217,7 +217,7 @@
   .log--intro .log-r .lead-in { max-width: 44ch; color: var(--light-soft); }
   .log--cards .log-r { max-width: none; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--sc-4); }
-  .card { background: #fff; border: 1px solid color-mix(in oklab, var(--light-ink) 12%, transparent); border-top: 3px solid var(--light-accent); border-radius: var(--sc-r-sm); padding: var(--sc-5); }
+  .card { background: #1d3a36; border: 1px solid color-mix(in oklab, var(--light-ink) 12%, transparent); border-top: 3px solid var(--light-accent); border-radius: var(--sc-r-sm); padding: var(--sc-5); }
   .card--past { border-top-color: var(--light-ink); }
   .card-role { font-size: var(--sc-t-xs); font-weight: 600; color: var(--light-accent); margin: 0 0 var(--sc-1) !important; }
   .card h3 { font-size: var(--sc-t-lg); font-weight: 700; margin: 0; }
@@ -230,7 +230,7 @@
   .toolgrid h3 { font-size: var(--sc-t-base); font-weight: 700; margin-bottom: var(--sc-1); }
   .toolgrid p { font-size: var(--sc-t-sm); color: var(--light-soft); margin: 0; }
   .hero-certs { display: flex; flex-wrap: wrap; gap: var(--sc-2); margin: var(--sc-1) 0 0 !important; }
-  .hero-certs span { font-size: var(--sc-t-xs); border: 1px solid color-mix(in oklab, #e6ecee 28%, transparent); border-radius: 4px; padding: 2px 8px; color: #e6ecee; }
+  .hero-certs span { font-size: var(--sc-t-xs); border: 1px solid color-mix(in oklab, #ece8dd 28%, transparent); border-radius: 4px; padding: 2px 8px; color: #ece8dd; }
   @media (max-width: 760px) {
     .log--half .log-head .log-l p { margin-left: 0; max-width: none; }
     .log--cards { background: var(--light); }
@@ -245,7 +245,7 @@
   .big--sm { font-size: clamp(3rem, 1.6rem + 6vw, 7rem); }
   .scale--words strong { font-size: clamp(1.8rem, 1rem + 2.6vw, 3.2rem); }
   .pillars { display: grid; gap: var(--sc-5); max-width: 52rem; }
-  .pillar { background: #fff; border: 1px solid color-mix(in oklab, var(--light-ink) 12%, transparent); border-left: 3px solid var(--light-accent); border-radius: var(--sc-r-sm); padding: var(--sc-5); }
+  .pillar { background: #1d3a36; border: 1px solid color-mix(in oklab, var(--light-ink) 12%, transparent); border-left: 3px solid var(--light-accent); border-radius: var(--sc-r-sm); padding: var(--sc-5); }
   .pillar h3 { font-size: var(--sc-t-lg); font-weight: 700; margin: 0 0 var(--sc-2); }
   .pillar p { font-size: var(--sc-t-sm); margin: 0; }
   .edu { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--light-ink); max-width: 46rem; }

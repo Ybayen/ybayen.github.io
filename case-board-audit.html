@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Checking and fixing the team's tracking board | Yosef Bayen</title>
-<meta name="description" content="I checked every item on the team's tracking board against the current status of its ticket, fixed 699 statuses with approval, and caught and undid 114 of my own wrong updates.">
+<meta name="description" content="I checked every item on the team's tracking board against the current status of its ticket, fixed 699 statuses after a second review, and caught and undid 114 of my own wrong updates.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Checking the team's tracking board | Yosef Bayen">
-<meta property="og:description" content="I checked every item on the team's tracking board against the current status of its ticket, fixed 699 statuses with approval, and caught and undid 114 of my own wrong updates.">
+<meta property="og:description" content="I checked every item on the team's tracking board against the current status of its ticket, fixed 699 statuses after a second review, and caught and undid 114 of my own wrong updates.">
 <meta property="og:url" content="https://ybayen12-beep.github.io/case-board-audit.html">
 <meta property="og:image" content="https://ybayen12-beep.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
   <section class="case-hero">
     <div class="problem">
       <p class="meta"><span>August 2026 to September 2026</span><span><b>Role:</b> Project Manager, audit owner</span><span>Games Global</span></p>
-      <h1>I questioned whether our tracking board could be trusted, then checked all of it and fixed it with approval</h1>
+      <h1>I questioned whether our tracking board could be trusted, then checked all of it and fixed it after a second review</h1>
       <p>The board looked current, but it wasn't. The automation that filled it set each item's status once, when the item was created, and never updated it.</p>
     </div>
     <div class="result">
@@ -59,12 +59,12 @@
           <thead><tr><th>Item</th><th>Board said</th><th>Ticket actually says</th><th>Action</th></tr></thead>
           <tbody>
             <tr><td>Game 01, Market A</td><td>Done</td><td>Done</td><td><span class="chip chip--ok">Matches</span> None</td></tr>
-            <tr><td>Game 02, Market A</td><td>In progress</td><td>Done</td><td><span class="chip chip--warn">Fixed with approval</span></td></tr>
+            <tr><td>Game 02, Market A</td><td>In progress</td><td>Done</td><td><span class="chip chip--warn">Fixed after second review</span></td></tr>
             <tr><td>Game 03, Market B</td><td>In progress</td><td>In progress</td><td><span class="chip chip--ok">Matches</span> None</td></tr>
-            <tr><td>Game 04, Market B</td><td>In progress</td><td>Done</td><td><span class="chip chip--warn">Fixed with approval</span></td></tr>
+            <tr><td>Game 04, Market B</td><td>In progress</td><td>Done</td><td><span class="chip chip--warn">Fixed after second review</span></td></tr>
             <tr><td>Game 05, Market A</td><td>Done</td><td>In progress</td><td><span class="chip chip--muted">Undone</span> my wrong update</td></tr>
             <tr><td>Game 06, Market B</td><td>Done</td><td>Done</td><td><span class="chip chip--ok">Matches</span> None</td></tr>
-            <tr><td>Game 07, Market A</td><td>In progress</td><td>Done</td><td><span class="chip chip--warn">Fixed with approval</span></td></tr>
+            <tr><td>Game 07, Market A</td><td>In progress</td><td>Done</td><td><span class="chip chip--warn">Fixed after second review</span></td></tr>
           </tbody>
         </table>
         <h3>Duplicate check (sample)</h3>
@@ -86,7 +86,7 @@
       <li><b>Role:</b> Project Manager, audit owner</li>
       <li><b>Dates:</b> August 2026 to September 2026</li>
       <li><b>Scope:</b> 3,216 items and 16,761 smaller tasks in all nine sections of the board</li>
-      <li><b>PM focus:</b> data quality audit, scope definition, change approval, quality control, root cause analysis</li>
+      <li><b>PM focus:</b> data quality audit, scope definition, quality control, root cause analysis</li>
     </ul>
     <section>
       <h2>The situation: root cause analysis</h2>
@@ -103,10 +103,10 @@
       <p>For duplicates, I tested the detection rule against every current record rather than a few hand-picked examples, before removing anything.</p>
     </section>
     <section>
-      <h2>How I ran it: change approval and quality control</h2>
+      <h2>How I ran it: quality control</h2>
       <ul>
-        <li>I set one rule for every change: no change without approval.</li>
-        <li>I sequenced the work: compare, fix with approval, review my own fixes, then re-check the live ticket status.</li>
+        <li>I set one rule for every change: no change without a second review.</li>
+        <li>I sequenced the work: compare, fix after a second review, review my own fixes, then re-check the live ticket status.</li>
         <li>I required a second review of my own fixes. It caught 114 wrong updates of mine, and I undid every one.</li>
         <li>On the re-check, I moved 57 more items up to the status they had reached and gave 77 items with no date the correct label.</li>
         <li>I traced the duplicates to the automation that keeps the board in step with the tickets. I then wrote a rule to spot them, meaning a check that flags two records for the same delivery.</li>
@@ -119,7 +119,7 @@
         <li>114 of my own wrong updates were found and undone.</li>
         <li>57 more items moved up to their correct status, and 77 items with no date were re-labelled correctly.</li>
         <li>The duplicate check covered 2,130 records and found 29 duplicates, with 0 records flagged by mistake.</li>
-        <li>With approval, I cancelled 25 duplicate records, plus 37 child records (smaller records attached to a main one) and 3 leftover tickets with nothing linked to them.</li>
+        <li>After a second review, I cancelled 25 duplicate records, plus 37 child records (smaller records attached to a main one) and 3 leftover tickets with nothing linked to them.</li>
         <li>These are counts of fixes and checks. I did not measure what changed for the people using the board.</li>
       </ul>
     </section>
@@ -128,7 +128,7 @@
       <ol class="steps">
         <li><b>Question the board</b>Ask whether the statuses can be trusted.</li>
         <li><b>Compare every item to its ticket</b>Check the whole board, not a sample.</li>
-        <li><b>Fix with approval</b>Change nothing without approval.</li>
+        <li><b>Fix after a second review</b>Change nothing without a second review.</li>
         <li><b>Review my own fixes</b>Look for mistakes in my own changes.</li>
         <li><b>Undo the 114 wrong updates</b>Undo every one I got wrong.</li>
       </ol>

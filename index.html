@@ -22,12 +22,12 @@
 <style>
   :root {
     --sc-canvas: #0e1c1b;  --sc-surface: #16302d;
-    --sc-ink: #ece8dd;     --sc-ink-soft: #93a7a0;
+    --sc-ink: #ece8dd;     --sc-ink-soft: #c2d0ca;
     --sc-accent: #f1c39c;  --sc-accent-ink: #0e1c1b;
     --sc-font-display: "Bricolage Grotesque", system-ui, sans-serif;
     --sc-font-text: "IBM Plex Sans", system-ui, sans-serif;
 
-    --light: #16302d; --light-ink: #ece8dd; --light-soft: #93a7a0; --light-accent: #f1c39c;
+    --light: #16302d; --light-ink: #ece8dd; --light-soft: #c2d0ca; --light-accent: #f1c39c;
     --split: 50;
   }
 
@@ -289,6 +289,10 @@
     .facts div { font-size: var(--sc-t-xs); }
     .hero-fix { font-size: var(--sc-t-base) !important; }
   }
+
+  /* WCAG 2.5.5 AAA: 44px targets without moving layout */
+  .topnav a, .story { display: inline-block; padding: 10px 4px; margin: -10px -4px; }
+  .fbtn { min-height: 44px; }
 </style>
 </head>
 <body>
@@ -409,7 +413,7 @@
           <div data-sc-cue="0.04 1 0.12 0.2"><span class="big" data-sc-count="0 350" data-sc-count-at="0.08 0.42">350</span></div>
           <p class="big-label" data-sc-cue="0.1 1 0.12 0.2">hidden errors, failures and crashes in the logs.</p>
           <p class="fix-line" data-sc-cue="0.46 1 0.12 0.2"><b>Decision:</b> I paused every automation rather than let silent failures keep running, checked all 16 programs, and fixed the riskiest first.</p>
-          <p class="fix-line fix-line--2" data-sc-cue="0.58 1 0.12 0.2"><b>Result:</b> a daily health check now runs with the automations. <a class="story" href="case-automation-suite.html">Read the full story</a></p>
+          <p class="fix-line fix-line--2" data-sc-cue="0.58 1 0.12 0.2"><b>Result:</b> a daily health check now runs with the automations. <a class="story" href="case-automation-suite.html" aria-label="Read the full story: game update automation">Read the full story</a></p>
         </div>
       </div>
     </div>
@@ -436,7 +440,7 @@
               <strong>699</strong><span>statuses corrected</span>
             </div>
           </div>
-          <p class="fix-line" data-sc-cue="0.48 1 0.12 0.2"><b>Result:</b> 699 statuses corrected after approval. I built a second review into my own process; it caught 114 of my updates that were wrong, and I reversed them. <a class="story" href="case-board-audit.html">Read the full story</a></p>
+          <p class="fix-line" data-sc-cue="0.48 1 0.12 0.2"><b>Result:</b> 699 statuses corrected after approval. I built a second review into my own process; it caught 114 of my updates that were wrong, and I reversed them. <a class="story" href="case-board-audit.html" aria-label="Read the full story: tracking board audit">Read the full story</a></p>
         </div>
       </div>
     </div>
@@ -459,7 +463,7 @@
           <div class="board" id="board" data-sc-cue="0.02 1 0.1 0.2" role="img" aria-label="65 game installs, scheduled across 4 engineers in 5 working days"></div>
           <p class="board-key" data-sc-cue="0.02 1 0.1 0.2">Each square is one game install. They fill in as you scroll.</p>
           <p class="fix-line" data-sc-cue="0.62 1 0.1 0.2"><b>Decision:</b> I set the standard every ticket followed, then planned and sequenced all 65 installs up front across 4 engineers in 5 working days.</p>
-          <p class="fix-line fix-line--2" data-sc-cue="0.72 1 0.1 0.2"><b>Result:</b> when the launch date moved, I re-planned and checked all 65 due dates. I then turned the setup into 4 reusable scripts for that market. <a class="story" href="case-market-launch.html">Read the full story</a></p>
+          <p class="fix-line fix-line--2" data-sc-cue="0.72 1 0.1 0.2"><b>Result:</b> when the launch date moved, I re-planned and checked all 65 due dates. I then turned the setup into 4 reusable scripts for that market. <a class="story" href="case-market-launch.html" aria-label="Read the full story: new state launch">Read the full story</a></p>
         </div>
       </div>
     </div>
@@ -482,7 +486,7 @@
           <div data-sc-cue="0.04 1 0.12 0.2"><span class="big big--sm">$2M&ndash;$5M</span></div>
           <p class="big-label" data-sc-cue="0.1 1 0.12 0.2">FDOT commercial roofing program across multiple locations, about 6 to 8 months.</p>
           <p class="fix-line" data-sc-cue="0.46 1 0.12 0.2"><b>Decision:</b> I sequenced sites by readiness rather than starting them all at once. A site went into production only when its permit, materials and crew were in place.</p>
-          <p class="fix-line fix-line--2" data-sc-cue="0.58 1 0.12 0.2"><b>Result:</b> permits, procurement, crews and subcontractors ran under one plan and one budget, with OSHA and local codes followed at every site. <a class="story" href="case-roofing-program.html">Read the full story</a></p>
+          <p class="fix-line fix-line--2" data-sc-cue="0.58 1 0.12 0.2"><b>Result:</b> permits, procurement, crews and subcontractors ran under one plan and one budget, with OSHA and local codes followed at every site. <a class="story" href="case-roofing-program.html" aria-label="Read the full story: FDOT roofing program">Read the full story</a></p>
         </div>
       </div>
     </div>
@@ -511,7 +515,7 @@
             </div>
           </div>
           <p class="fix-line" data-sc-cue="0.46 1 0.12 0.2"><b>Decision:</b> I confirmed each site was ready before releasing equipment or booking travel, rather than flying crews in on the original date.</p>
-          <p class="fix-line fix-line--2" data-sc-cue="0.58 1 0.12 0.2"><b>Result:</b> video display, cabling and integration installs for high-profile clients, coordinated from design through deployment. <a class="story" href="case-av-deployment.html">Read the full story</a></p>
+          <p class="fix-line fix-line--2" data-sc-cue="0.58 1 0.12 0.2"><b>Result:</b> video display, cabling and integration installs for high-profile clients, coordinated from design through deployment. <a class="story" href="case-av-deployment.html" aria-label="Read the full story: display installations">Read the full story</a></p>
         </div>
       </div>
     </div>
@@ -582,8 +586,8 @@
           <article class="card" data-sc-in data-cat="automation"><p class="card-role">Designer and builder</p><h3>Game update automation and dashboard</h3><p class="card-tags">Process automation, monitoring and controlling</p><p class="card-date">Jun to Jul 2026</p><p>Every game update needed tickets, scheduling and status updates by hand. I built an automation that runs the whole process twice each weekday, plus a dashboard to watch it.</p><ul><li>1,220 leftover tickets cleaned up</li><li>283 tickets corrected for version details</li></ul></article>
           <article class="card" data-sc-in data-cat="process"><p class="card-role">Owner</p><h3>Team request desk</h3><p class="card-tags">Intake (demand) management, capacity planning</p><p class="card-date">2025 to now</p><p>Requests came in with missing details and some went to no team at all. I redesigned the intake with guided forms and automated compliance checks, and I run the desk today.</p><ul><li>10 guided request forms</li><li>150+ requests in a typical 90 days (approximate)</li><li>Monthly capacity planning</li></ul></article>
           <article class="card" data-sc-in data-cat="planning"><p class="card-role">Sprint lead</p><h3>Sprint planning for the automation team</h3><p class="card-tags">Agile delivery, stakeholder reporting</p><p class="card-date">2025 to 2026</p><p>I introduced formal sprints for the automation team and ran sprints over a 3-month period, with progress dashboards and risk and issue logs for senior leadership.</p></article>
-          <article class="card card--past" data-sc-in data-cat="construction"><p class="card-role">Construction Project Manager</p><h3>Grace Roofing and Metal Sheets</h3><p class="card-tags">Vendor and procurement management, change approval, phase-gate reviews</p><p class="card-date">Jul 2021 to Jun 2023, Coral Springs, FL</p><p>Managed a $2M to $5M multi-location commercial roofing program for the Florida Department of Transportation (FDOT), over about 6 to 8 months.</p><ul><li>Coordinated architects, contractors, inspectors and trade vendors</li><li>Ran change approvals, risk plans and purchasing schedules</li><li>Kept every site within safety rules and building codes</li></ul><p class="card-link"><a class="story" href="case-roofing-program.html">Read the project story</a></p></article>
-          <article class="card card--past" data-sc-in data-cat="field"><p class="card-role">IT Project Coordinator and A/V Tech</p><h3>Primeview USA</h3><p class="card-tags">Installation coordination, logistics</p><p class="card-date">Jan 2019 to Jul 2021, Manhattan, NY</p><p>Coordinated IT and audio-visual installations for high-profile clients, from design through setup.</p><ul><li>Planned installs with the engineering team</li><li>Ran the warehouse and tracked device inventory</li></ul><p class="card-link"><a class="story" href="case-av-deployment.html">Read the project story</a></p></article>
+          <article class="card card--past" data-sc-in data-cat="construction"><p class="card-role">Construction Project Manager</p><h3>Grace Roofing and Metal Sheets</h3><p class="card-tags">Vendor and procurement management, change approval, phase-gate reviews</p><p class="card-date">Jul 2021 to Jun 2023, Coral Springs, FL</p><p>Managed a $2M to $5M multi-location commercial roofing program for the Florida Department of Transportation (FDOT), over about 6 to 8 months.</p><ul><li>Coordinated architects, contractors, inspectors and trade vendors</li><li>Ran change approvals, risk plans and purchasing schedules</li><li>Kept every site within safety rules and building codes</li></ul><p class="card-link"><a class="story" href="case-roofing-program.html" aria-label="Read the project story: FDOT roofing program">Read the project story</a></p></article>
+          <article class="card card--past" data-sc-in data-cat="field"><p class="card-role">IT Project Coordinator and A/V Tech</p><h3>Primeview USA</h3><p class="card-tags">Installation coordination, logistics</p><p class="card-date">Jan 2019 to Jul 2021, Manhattan, NY</p><p>Coordinated IT and audio-visual installations for high-profile clients, from design through setup.</p><ul><li>Planned installs with the engineering team</li><li>Ran the warehouse and tracked device inventory</li></ul><p class="card-link"><a class="story" href="case-av-deployment.html" aria-label="Read the project story: display installations">Read the project story</a></p></article>
         </div>
       </div>
     </div>

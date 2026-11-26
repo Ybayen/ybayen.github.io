@@ -1,8 +1,8 @@
 /* Shared style for the project pages. Same palette and type as the home page:
    the problem sits on the dark ground, the work and result on the light. */
 :root {
-  --dark: #0e1c1b; --dark-ink: #ece8dd; --dark-soft: #93a7a0; --amber: #f1c39c;
-  --light: #16302d; --ink: #ece8dd; --soft: #93a7a0; --accent: #f1c39c;
+  --dark: #0e1c1b; --dark-ink: #ece8dd; --dark-soft: #c2d0ca; --amber: #f1c39c;
+  --light: #16302d; --ink: #ece8dd; --soft: #c2d0ca; --accent: #f1c39c;
   --display: "Bricolage Grotesque", system-ui, sans-serif;
   --text: "IBM Plex Sans", system-ui, sans-serif;
   --gutter: clamp(1.25rem, 5vw, 5.5rem);
@@ -71,9 +71,14 @@ p { margin: 0; text-wrap: pretty; }
 .screen th, .screen td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid color-mix(in oklab, var(--ink) 10%, transparent); white-space: nowrap; }
 .screen th { font-weight: 600; color: var(--soft); font-size: 0.78rem; }
 .chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; border: 1px solid currentColor; }
-.chip--ok { color: #7fd1a4; } .chip--bad { color: #ec7a6a; } .chip--warn { color: var(--accent); } .chip--muted { color: var(--soft); }
+.chip--ok { color: #9fe0bb; } .chip--bad { color: #ffc4b9; } .chip--warn { color: var(--accent); } .chip--muted { color: var(--soft); }
 .sample-caption { margin-top: 0.75rem; font-size: 0.85rem; color: var(--soft); }
 
 .top-links { display: flex; gap: 1.25rem; }
 
 .case-body .factsbox { margin: 0 0 3rem !important; padding: 1rem 1.25rem !important; background: #1d3a36; border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent); border-left: 3px solid var(--accent); border-radius: 6px; display: grid !important; gap: 0.35rem; }
+
+/* WCAG 2.5.5 AAA: 44px targets without moving layout */
+.top a { display: inline-block; padding: 11px 4px; margin: -11px -4px; }
+/* WCAG 1.4.8 AAA: keep lines under 80 characters */
+.sample-caption { max-width: 60ch; }

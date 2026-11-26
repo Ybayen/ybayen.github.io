@@ -21,8 +21,8 @@
 <style>
 .sample .strip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
 .sample .strip span { padding: 0.3rem 0.7rem; border-radius: 6px; background: color-mix(in oklab, var(--ink) 6%, transparent); font-weight: 600; }
-.sample tr.flag td { background: color-mix(in oklab, #ec7a6a 7%, transparent); }
-.sample .flag-note { display: block; font-size: 0.75rem; color: #ec7a6a; margin-top: 2px; }
+.sample tr.flag td { background: color-mix(in oklab, #ffc4b9 5%, transparent); }
+.sample .flag-note { display: block; font-size: 0.75rem; color: #ffc4b9; margin-top: 2px; }
 .factsbox{list-style:none;padding:0;margin:0 0 2rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.92rem}.factsbox b{color:var(--accent)}
 </style>
 </head>
@@ -48,7 +48,7 @@
     <h2 id="sample-h">What it looked like</h2>
     <figure class="screen" role="img" aria-label="Sample control screen: totals of 24 automated jobs, 16 programs checked and what the logs showed, above a table of seven sample jobs. One job, Install scheduler, shows it ran but did not do the right thing, the kind of silent failure the audit caught.">
       <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>Automation console (sample)</span></div>
-      <div class="screen-body">
+      <div class="screen-body" tabindex="0" role="region" aria-label="Sample screen, scrolls sideways">
         <div class="strip"><span>24 automated jobs</span><span>16 programs checked</span><span>Hidden in the logs: 170 errors, 165 failures, 15 crashes</span></div>
         <table>
           <tr><th>Job</th><th>Schedule</th><th>Last run</th><th>Ran</th><th>Did the right thing</th></tr>

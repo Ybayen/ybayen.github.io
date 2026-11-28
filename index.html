@@ -470,7 +470,7 @@
   ScrollCraft.mount(document.body);
 
   // The divider sits on each section's column edge: 50% for the hero and the half-split sections
-  // (About), 30% once a full log section reaches mid-screen; then the close sweeps it off.
+  // (About), sliding to 30% with the scroll as the first full log section comes in; then the close sweeps it off.
   (function () {
     var root = document.documentElement;
     var closeAct = document.querySelector('[data-close]');
@@ -483,12 +483,15 @@
     for (var i = 0; i < 65; i++) board.appendChild(document.createElement('i'));
 
     function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
-    var cur = 50;
 
     function frame() {
-      var target = wideLogs.some(function (el) { return el.getBoundingClientRect().top < innerHeight * 0.5; }) ? 30 : 50;
-      cur += (target - cur) * 0.12;
-      var split = cur;
+      // Slide 50 -> 30 in step with the scroll while the first full log's heading comes up from the
+      // bottom of the screen, so the line is at 30 before that section's first row is visible.
+      var first = wideLogs[0], fr = first.getBoundingClientRect();
+      var headH = Math.max(first.querySelector('.log-head').getBoundingClientRect().bottom - fr.top, 1);
+      var range = Math.max(headH, innerHeight * 0.45);
+      var t = Math.min(1, Math.max(0, (innerHeight - headH + range - fr.top) / range));
+      var split = 50 - 20 * ease(t);
       // Sweep the divider off as Contact scrolls in, so it is gone by the time the section reaches the top (also when jumped to from the menu).
       var ct = closeAct.getBoundingClientRect().top;
       if (ct < innerHeight) split *= 1 - ease(Math.min(1, (innerHeight - ct) / (innerHeight * 0.85)));

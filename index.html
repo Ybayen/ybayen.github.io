@@ -113,8 +113,9 @@
     .btn { min-height: 44px; padding: 0 var(--sc-4); font-size: var(--sc-t-sm); }
   }
 
-  /* The full log keeps the split: problem column on the dark ground, fix column on the light. */
-  .log { position: relative; z-index: 2; padding: var(--sc-8) 0 var(--sc-9); background: linear-gradient(90deg, var(--sc-canvas) 0 30vw, var(--light) 30vw 100%); }
+  /* The full log keeps the split: problem column on the dark ground, fix column on the light.
+     The ground edge follows --split, so every section on screen splits exactly at the sliding divider. */
+  .log { position: relative; z-index: 2; padding: var(--sc-8) 0 var(--sc-9); background: linear-gradient(90deg, var(--sc-canvas) 0 calc(var(--split) * 1vw), var(--light) 0); }
   .log-head, .row { display: grid; grid-template-columns: 30vw 1fr; }
   .log-l { padding: var(--sc-6) var(--sc-7) var(--sc-6) var(--sc-gutter); color: var(--sc-ink); }
   .log-r { padding: var(--sc-6) var(--sc-gutter) var(--sc-6) var(--sc-7); color: var(--light-ink); --sc-ink: var(--light-ink); --sc-ink-soft: var(--light-soft); max-width: 52rem; }
@@ -134,7 +135,7 @@
   .divider.in-log .lab { opacity: 0; }
   .divider.in-hero .lab { opacity: 0; }
   .divider .lab { transition: opacity var(--sc-d-base); }
-  .log--half { background: linear-gradient(90deg, var(--sc-canvas) 0 50vw, var(--light) 50vw 100%); padding: var(--sc-6) 0 var(--sc-8); }
+  .log--half { padding: var(--sc-6) 0 var(--sc-8); }
   .log--half .log-head { grid-template-columns: 50vw 1fr; }
   [id] { scroll-margin-top: 3.5rem; }
 

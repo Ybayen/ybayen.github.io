@@ -19,241 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="scrollcraft.css">
-<style>
-  :root {
-    --sc-canvas: #0e1c1b;  --sc-surface: #16302d;
-    --sc-ink: #ece8dd;     --sc-ink-soft: #c2d0ca;
-    --sc-accent: #f1c39c;  --sc-accent-ink: #0e1c1b;
-    --sc-font-display: "Bricolage Grotesque", system-ui, sans-serif;
-    --sc-font-text: "IBM Plex Sans", system-ui, sans-serif;
-
-    --light: #16302d; --light-ink: #ece8dd; --light-soft: #c2d0ca; --light-accent: #f1c39c;
-    --split: 50;
-  }
-
-  /* The two grounds. Found is dark, Fixed is light, and the fixed layer is
-     clipped at the divider so the balance can tip without moving layout. */
-  .found, .fixed { position: absolute; inset: 0; }
-  .found { background: var(--sc-canvas); color: var(--sc-ink); }
-  .fixed {
-    background: var(--light); color: var(--light-ink);
-    --sc-ink: var(--light-ink); --sc-ink-soft: var(--light-soft); --sc-accent: var(--light-accent);
-    clip-path: inset(0 0 0 calc(var(--split) * 1%));
-  }
-  .side { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--sc-4); }
-  .found .side { left: var(--sc-gutter); width: calc(var(--w, 28vw) - var(--sc-gutter) - var(--sc-6)); }
-  .w46 { --w: 46vw; }
-  .fixed .side { left: calc(52vw + var(--sc-6)); right: var(--sc-gutter); max-width: 40rem; }
-
-  .when { font-size: var(--sc-t-sm); color: var(--sc-ink-soft); display: flex; gap: var(--sc-3); align-items: center; }
-
-  h1, h2, h3 { font-family: var(--sc-font-display); margin: 0; letter-spacing: var(--sc-track-tight); line-height: var(--sc-leading-tight); text-wrap: balance; }
-  .found h1 { font-size: var(--sc-t-2xl); font-weight: 700; }
-  .found p { margin: 0; color: var(--sc-ink-soft); max-width: 34ch; line-height: 1.68; letter-spacing: 0.005em; }
-  .fixed p { margin: 0; max-width: 46ch; }
-  .lead-in { font-size: var(--sc-t-lg); color: var(--light-soft); }
-
-  /* Hero: the two headlines read across the divider as one sentence. */
-  .hero-name { font-size: clamp(2.4rem, 1.4rem + 3vw, 4.4rem) !important; font-weight: 800 !important; }
-  .hero-title { font-family: var(--sc-font-display); font-size: var(--sc-t-xl) !important; font-weight: 700; color: var(--sc-accent) !important; letter-spacing: var(--sc-track-snug); }
-  .side { padding-top: 3.25rem; }
-  .hero-fix { font-size: clamp(1.6rem, min(1.2rem + 1.8vw, 5.2vh), 3rem); font-weight: 800; font-family: var(--sc-font-display); letter-spacing: var(--sc-track-tight); line-height: var(--sc-leading-tight); color: var(--light-ink); }
-  .facts { display: flex; flex-wrap: wrap; gap: var(--sc-5) var(--sc-7); margin-top: var(--sc-5); }
-  .facts div { font-size: var(--sc-t-sm); color: var(--light-soft); }
-  .facts strong { display: block; font-family: var(--sc-font-display); font-size: var(--sc-t-xl); color: var(--light-ink); letter-spacing: var(--sc-track-snug); }
-
-  .fix-line { border-top: 2px solid var(--light-ink); padding-top: var(--sc-4); margin-top: var(--sc-3) !important; }
-  .fix-line b { color: var(--light-accent); }
-
-
-  /* The launch board: one square per game install. */
-  .board { display: grid; grid-template-columns: repeat(13, 1fr); gap: 6px; max-width: 34rem; }
-  .board i { aspect-ratio: 1; border-radius: 3px; background: var(--light-ink); }
-
-  /* Close: the fixed side owns the screen. */
-  .close .fixed .side { left: var(--sc-gutter); right: var(--sc-gutter); max-width: none; display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--sc-7) var(--sc-9); align-content: center; }
-  .close h2 { font-size: var(--sc-t-3xl); font-weight: 800; grid-column: 1 / -1; max-width: 18ch; }
-  .ask { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--sc-3); align-items: center; }
-  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--sc-5); border-radius: var(--sc-r-sm); font-weight: 600; text-decoration: none; border: 2px solid var(--light-ink); color: var(--light-ink); }
-  .btn--solid { background: var(--light-ink); color: var(--light); }
-  .btn:hover { background: var(--light-accent); border-color: var(--light-accent); color: var(--light); }
-  a:focus-visible { outline: 3px solid var(--light-accent); outline-offset: 3px; }
-
-  /* The divider is the chrome: both labels and the open-ticket count. */
-  .divider { position: fixed; inset: 0 auto 0 0; width: 0; z-index: var(--sc-z-chrome); pointer-events: none; will-change: transform; transition: opacity var(--sc-d-slow); }
-  .divider::before { content: ""; position: absolute; inset: 0 auto 0 -1px; width: 2px; background: var(--sc-accent); }
-  .divider .lab { position: absolute; top: 4.25rem; font-size: var(--sc-t-xs); font-weight: 600; letter-spacing: 0.06em; white-space: nowrap; }
-  .divider .lab--l { right: var(--sc-4); color: var(--sc-ink); }
-  .divider .lab--r { left: var(--sc-4); color: var(--light-ink); }
-  .divider.gone { opacity: 0; }
-
-  @media (max-width: 760px) {
-    .fixed { clip-path: inset(calc(var(--split) * 1%) 0 0 0); }
-    .side { justify-content: flex-start; gap: var(--sc-3); }
-    .found .side { left: var(--sc-gutter); right: var(--sc-gutter); width: auto; top: var(--sc-8); bottom: auto; }
-    .fixed .side { left: var(--sc-gutter); right: var(--sc-gutter); top: calc(50svh + var(--sc-6)); bottom: auto; }
-    .found h1 { font-size: var(--sc-t-xl); }
-    .hero-name { font-size: clamp(2rem, 1.4rem + 2.4vw, 2.6rem) !important; }
-    .hero-fix { font-size: var(--sc-t-lg) !important; }
-    .hero-title { font-size: var(--sc-t-lg) !important; }
-    .found .side { top: var(--sc-6) !important; max-height: calc(var(--split) * 1svh - var(--sc-8)); overflow: hidden; }
-    .found p { font-size: var(--sc-t-sm); max-width: none; }
-    .fixed p { font-size: var(--sc-t-sm); }
-    .lead-in { font-size: var(--sc-t-sm); }
-    .facts { gap: var(--sc-3) var(--sc-5); margin-top: var(--sc-2); }
-    .facts strong { font-size: var(--sc-t-lg); }
-    .board { gap: 4px; max-width: none; }
-    .divider { inset: 0 0 auto 0; height: 0; width: auto; }
-    .divider::before { inset: -1px 0 auto 0; height: 2px; width: auto; }
-    .divider .lab { top: auto; }
-    .divider .lab--l { right: auto; left: var(--sc-gutter); bottom: var(--sc-2); }
-    .divider .lab--r { left: var(--sc-gutter); top: var(--sc-2); }
-    .close .fixed .side { top: var(--sc-6); bottom: auto; grid-template-columns: 1fr; gap: var(--sc-4); }
-    .close h2 { font-size: var(--sc-t-xl); }
-    .btn { min-height: 44px; padding: 0 var(--sc-4); font-size: var(--sc-t-sm); }
-  }
-
-  /* The full log keeps the split: problem column on the dark ground, fix column on the light.
-     The ground edge follows --split, so every section on screen splits exactly at the sliding divider. */
-  .log { position: relative; z-index: 2; padding: var(--sc-8) 0 var(--sc-9); background: linear-gradient(90deg, var(--sc-canvas) 0 calc(var(--split) * 1vw), var(--light) 0); }
-  .log-head, .row { display: grid; grid-template-columns: 30vw 1fr; }
-  .log-l { padding: var(--sc-6) var(--sc-7) var(--sc-6) var(--sc-gutter); color: var(--sc-ink); }
-  .log-r { padding: var(--sc-6) var(--sc-gutter) var(--sc-6) var(--sc-7); color: var(--light-ink); --sc-ink: var(--light-ink); --sc-ink-soft: var(--light-soft); max-width: 52rem; }
-  .log-head h2 { font-size: var(--sc-t-2xl); font-weight: 800; }
-  .log-head p { margin: var(--sc-3) 0 0; color: var(--sc-ink-soft); max-width: 34ch; }
-  .log-head .log-r p { color: var(--light-soft); max-width: 46ch; }
-  .log-head--sub { margin-top: var(--sc-8); }
-  .row { border-top: 1px solid color-mix(in oklab, var(--light-ink) 14%, transparent); }
-  .row .log-l { border-top: 1px solid color-mix(in oklab, var(--sc-ink) 14%, transparent); margin-top: -1px; }
-  .row h3 { font-size: var(--sc-t-lg); font-weight: 700; margin-top: var(--sc-2); }
-  .row .log-l p { margin: var(--sc-2) 0 0; color: var(--sc-ink-soft); font-size: var(--sc-t-sm); max-width: 36ch; }
-  .row .log-r p { margin: 0 0 var(--sc-3); max-width: 60ch; }
-  .row ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sc-2); }
-  .row li { position: relative; padding-left: var(--sc-5); font-size: var(--sc-t-sm); }
-  .row li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; border-radius: 2px; background: var(--light-accent); }
-  .story { display: inline-block; margin-top: var(--sc-3); font-weight: 600; color: var(--light-accent); }
-  .divider.in-log .lab { opacity: 0; }
-  .divider.in-hero .lab { opacity: 0; }
-  .divider .lab { transition: opacity var(--sc-d-base); }
-  [id] { scroll-margin-top: 3.5rem; }
-
-  @media (max-width: 760px) {
-    .log { background: var(--light); padding: 0; }
-    .log-head, .row { grid-template-columns: 1fr; }
-    .log-l { background: var(--sc-canvas); padding: var(--sc-5) var(--sc-gutter); }
-    .log-r { padding: var(--sc-5) var(--sc-gutter) var(--sc-6); }
-    .row .log-l p, .log-head p { max-width: none; }
-    .divider.in-log { opacity: 0; }
-    .log-r:empty { display: none; }
-  }
-
-  /* Top menu: name, sections, resume and contact, always one tap away. */
-  .topnav { position: fixed; inset: 0 0 auto 0; z-index: calc(var(--sc-z-chrome) + 1); display: flex; justify-content: space-between; align-items: center; gap: var(--sc-4); padding: 0 var(--sc-gutter); height: 3.25rem; background: color-mix(in oklab, var(--sc-canvas) 94%, transparent); color: #ece8dd; font-size: var(--sc-t-sm); border-bottom: 1px solid color-mix(in oklab, #ece8dd 14%, transparent); }
-  .topnav a { text-decoration: none; color: inherit; }
-  .topnav a:hover { color: #f1c39c; }
-  .topnav__name { font-weight: 600; }
-  .topnav__links { display: flex; gap: var(--sc-5); }
-  .topnav a:focus-visible { outline: 3px solid #f1c39c; outline-offset: 3px; }
-  .hero-cta { display: flex; flex-wrap: wrap; gap: var(--sc-3); margin-top: var(--sc-3); }
-  .hbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sc-4); border-radius: var(--sc-r-sm); border: 2px solid #f1c39c; color: #ece8dd; font-weight: 600; text-decoration: none; font-size: var(--sc-t-sm); }
-  .hbtn--solid { background: #f1c39c; color: #0e1c1b; }
-  .hbtn:hover { background: #ece8dd; border-color: #ece8dd; color: #0e1c1b; }
-  .hbtn:focus-visible { outline: 3px solid #f1c39c; outline-offset: 3px; }
-  @media (max-width: 760px) {
-    .topnav { height: 2.75rem; }
-    .side { padding-top: 0; }
-    .topnav__name { display: none; }
-    .topnav__links { gap: var(--sc-4); width: 100%; justify-content: space-between; }
-    .found .side { top: calc(var(--sc-6) + 2.75rem) !important; }
-    .hero-cta { margin-top: var(--sc-1); }
-    .hbtn { min-height: 40px; padding: 0 var(--sc-3); font-size: var(--sc-t-xs); }
-    .close .fixed .side { top: calc(var(--sc-6) + 2.75rem); }
-  }
-
-  /* About, cards, tools: the original site's layout inside the split. */
-  .log-head .log-r .about-lead { margin: 0 0 var(--sc-6); max-width: 60ch; color: var(--light-ink); }
-  .col-title { font-size: var(--sc-t-lg); font-weight: 700; margin-bottom: var(--sc-3); }
-  .strengths { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sc-3); max-width: 46ch; }
-  .strengths li { font-size: var(--sc-t-sm); padding-left: var(--sc-5); position: relative; }
-  .strengths li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; border-radius: 2px; background: var(--light-accent); }
-  .log--cards .log-r { max-width: none; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: var(--sc-4); }
-  .card { background: #1d3a36; border: 1px solid color-mix(in oklab, var(--light-ink) 12%, transparent); border-top: 3px solid var(--light-accent); border-radius: var(--sc-r-sm); padding: var(--sc-5); }
-  .card--past { border-top-color: var(--light-ink); }
-  .card-role { font-size: var(--sc-t-xs); font-weight: 600; color: var(--light-accent); margin: 0 0 var(--sc-1) !important; }
-  .card h3 { font-size: var(--sc-t-lg); font-weight: 700; margin: 0; }
-  .card-date { font-size: var(--sc-t-xs); color: var(--light-soft); margin: var(--sc-1) 0 var(--sc-3) !important; }
-  .card p { font-size: var(--sc-t-sm); margin: 0; }
-  .card ul { list-style: none; margin: var(--sc-3) 0 0; padding: 0; display: grid; gap: var(--sc-1); }
-  .card li { font-size: var(--sc-t-sm); padding-left: var(--sc-4); position: relative; }
-  .card li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; border-radius: 2px; background: var(--light-accent); }
-  .toolgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--sc-5); }
-  .toolgrid h3 { font-size: var(--sc-t-base); font-weight: 700; margin-bottom: var(--sc-1); }
-  .toolgrid p { font-size: var(--sc-t-sm); color: var(--light-soft); margin: 0; }
-  .hero-certs { display: flex; flex-wrap: wrap; gap: var(--sc-2); margin: var(--sc-1) 0 0 !important; }
-  .hero-certs span { font-size: var(--sc-t-xs); border: 1px solid color-mix(in oklab, #ece8dd 28%, transparent); border-radius: 4px; padding: 2px 8px; color: #ece8dd; }
-  @media (max-width: 760px) {
-    .log--cards { background: var(--light); }
-    .cards { grid-template-columns: 1fr; }
-    .hero-certs { display: none; }
-  }
-  .fix-line--2 { border-top: 0; padding-top: 0; }
-  .fix-line b { color: var(--light-accent); }
-  .card-tags { font-size: var(--sc-t-xs) !important; color: var(--light-soft); font-weight: 600; margin: var(--sc-1) 0 0 !important; }
-  .pm-tags { font-size: var(--sc-t-xs); font-weight: 600; color: var(--sc-accent); letter-spacing: 0.02em; margin: 0 !important; }
-  .card-link { margin-top: var(--sc-3) !important; }
-  .edu { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--light-ink); max-width: 46rem; }
-  .edu li { display: flex; justify-content: space-between; gap: var(--sc-5); padding: var(--sc-3) 0; border-bottom: 1px solid color-mix(in oklab, var(--light-ink) 16%, transparent); font-size: var(--sc-t-sm); }
-  .edu li span:last-child { color: var(--light-soft); white-space: nowrap; }
-  .edu-h { margin-top: var(--sc-6) !important; }
-  .filters { display: flex; flex-wrap: wrap; gap: var(--sc-2); margin-bottom: var(--sc-5); }
-  .fbtn { font: inherit; font-size: var(--sc-t-sm); font-weight: 600; padding: 6px 14px; min-height: 40px; border-radius: 999px; border: 1.5px solid var(--light-ink); background: transparent; color: var(--light-ink); cursor: pointer; }
-  .fbtn.is-on { background: var(--light-ink); color: var(--light); }
-  .fbtn:focus-visible { outline: 3px solid var(--light-accent); outline-offset: 2px; }
-  .card[hidden] { display: none; }
-  .close-line { grid-column: 1 / -1; font-size: var(--sc-t-lg); color: var(--light-soft); max-width: 52ch; margin: 0 !important; }
-
-  /* Short screens. */
-  @media (min-width: 761px) and (max-height: 720px) {
-    .fixed .side { gap: var(--sc-3); }
-    .found p { font-size: var(--sc-t-sm); }
-    .board { max-width: 26rem; gap: 4px; }
-    .fix-line { padding-top: var(--sc-2); margin-top: var(--sc-1) !important; }
-  }
-  @media (max-width: 760px) {
-    .fixed .side { top: calc(46svh + var(--sc-4)); gap: var(--sc-2); }
-    .lead-in { font-size: var(--sc-t-xs) !important; line-height: 1.45; }
-    .board { gap: 3px; }
-    .fix-line { padding-top: var(--sc-2); margin-top: 0 !important; }
-    .story { margin-top: var(--sc-1); }
-  }
-  @media (max-width: 760px) and (max-height: 700px) {
-    .facts { gap: var(--sc-2) var(--sc-4); }
-    .facts strong { font-size: var(--sc-t-base); }
-    .facts div { font-size: var(--sc-t-xs); }
-    .hero-fix { font-size: var(--sc-t-base) !important; }
-  }
-
-  /* WCAG 2.5.5 AAA: 44px targets without moving layout */
-  .topnav a, .story { display: inline-block; padding: 10px 4px; margin: -10px -4px; }
-  .fbtn { min-height: 44px; }
-  .topnav__links a[aria-current] { color: #f1c39c; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-  /* Featured project rows. */
-  .proj .row h3 { font-size: var(--sc-t-xl); font-weight: 800; line-height: 1.15; margin-top: var(--sc-3); max-width: 22ch; }
-  .proj .pm-tags { margin-top: var(--sc-3) !important; }
-  .proj .log-r .proj-num { font-size: var(--sc-t-base); color: var(--light-soft); margin-bottom: var(--sc-4); }
-  .proj .proj-num strong { display: block; font-family: var(--sc-font-display); font-weight: 800; font-size: clamp(2.6rem, 1.6rem + 3vw, 4.5rem); line-height: 1; letter-spacing: -0.04em; color: var(--light-ink); }
-  .proj .board { margin-bottom: var(--sc-4); max-width: 30rem; }
-  .proj .handoffs { margin-bottom: var(--sc-4); }
-  .proj .handoffs b { color: var(--light-ink); margin-right: var(--sc-2); }
-  .proj .fix-line { font-size: var(--sc-t-base); }
-  .proj .log-r { padding-top: var(--sc-7); padding-bottom: var(--sc-7); }
-  .proj .log-l { padding-top: var(--sc-7); }
-  /* Headshot above the name in the hero. */
-  .headshot { display: block; width: clamp(88px, 4rem + 4vw, 136px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid var(--sc-accent); margin-bottom: var(--sc-4); }
-  @media (max-height: 720px) { .headshot { width: 72px; margin-bottom: var(--sc-2); } }
-  @media (max-width: 760px) { .headshot { position: absolute; top: 0; right: 0; width: 64px; margin: 0; border-width: 2px; } }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
@@ -269,8 +35,6 @@
 </nav>
 
 <div class="divider" aria-hidden="true">
-  <span class="lab lab--l">The problem</span>
-  <span class="lab lab--r">The solution</span>
 </div>
 
 <main id="top">
@@ -281,7 +45,7 @@
       <div class="found w46">
         <div class="side" data-sc-cue="0 1 0 0">
           <img class="headshot" src="headshot-square.jpg" width="420" height="420" alt="Yosef Bayen">
-          <h1 class="hero-name" data-sc-kinetic="lines">Yosef Bayen</h1>
+          <h1 class="hero-name">Yosef Bayen</h1>
           <p class="hero-title">Project Manager, PMP</p>
           <p>7+ years across software releases, construction and IT installations.</p>
           <p class="hero-certs"><span>PMP</span><span>CAPM</span><span>AWS Certified Cloud Practitioner</span><span>Google Project Management</span></p>
@@ -460,7 +224,10 @@
 <script src="scrollcraft.js"></script>
 <script>
   // Phones have no sideways wipe, so the hero does not hold there.
-  if (matchMedia('(max-width: 760px)').matches) document.querySelector('[data-sc-act]').setAttribute('data-sc-span', '1');
+  var phoneMQ = matchMedia('(max-width: 760px)');
+  if (phoneMQ.matches) document.querySelector('[data-sc-act]').setAttribute('data-sc-span', '1');
+  // The hold is set once at load, so a window resized across phone width reloads to get the right one.
+  phoneMQ.addEventListener('change', function () { location.reload(); });
   ScrollCraft.mount(document.body);
 
   // The divider never crosses text. While the hero is held, the line wipes from 50 to just past the
@@ -499,7 +266,7 @@
     }
     measure();
     addEventListener('resize', measure);
-    if (document.fonts) document.fonts.ready.then(measure);
+    if (document.fonts) document.fonts.ready.then(function () { measure(); schedule(); });
 
     function frame() {
       var split = 50, fade = 1;
@@ -520,14 +287,16 @@
       for (var m = 0; m < logLefts.length; m++) logLefts[m].style.opacity = colFade;
 
       divider.classList.toggle('gone', split < 1);
-      divider.classList.toggle('in-hero', hero.getBoundingClientRect().bottom > innerHeight * 0.5);
       divider.classList.toggle('in-log', logSecs.some(function (el) { var r = el.getBoundingClientRect(); return r.top < innerHeight * 0.6 && r.bottom > 52; }));
       divider.style.transform = small.matches
         ? 'translate3d(0,' + (split / 100 * innerHeight).toFixed(1) + 'px,0)'
         : 'translate3d(' + (split / 100 * innerWidth).toFixed(1) + 'px,0,0)';
-      requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+    var queued = false;
+    function schedule() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; frame(); }); } }
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule);
+    schedule();
   })();
 
   // Project filter: show only cards in the chosen category.

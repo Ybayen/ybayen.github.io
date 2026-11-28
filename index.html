@@ -135,8 +135,6 @@
   .divider.in-log .lab { opacity: 0; }
   .divider.in-hero .lab { opacity: 0; }
   .divider .lab { transition: opacity var(--sc-d-base); }
-  .log--half { padding: var(--sc-6) 0 var(--sc-8); }
-  .log--half .log-head { grid-template-columns: 50vw 1fr; }
   [id] { scroll-margin-top: 3.5rem; }
 
   @media (max-width: 760px) {
@@ -147,10 +145,6 @@
     .row .log-l p, .log-head p { max-width: none; }
     .divider.in-log { opacity: 0; }
     .log-r:empty { display: none; }
-    .log--half { background: var(--light); }
-    .log--half .log-head { grid-template-columns: 1fr; }
-    .log--half .log-head .log-l { text-align: left; }
-    .log--half .log-head p { margin-left: 0; }
   }
 
   /* Top menu: name, sections, resume and contact, always one tap away. */
@@ -177,7 +171,7 @@
   }
 
   /* About, cards, tools: the original site's layout inside the split. */
-  .log--half .log-head .log-l p { max-width: 44ch; }
+  .log-head .log-r .about-lead { margin: 0 0 var(--sc-6); max-width: 60ch; color: var(--light-ink); }
   .col-title { font-size: var(--sc-t-lg); font-weight: 700; margin-bottom: var(--sc-3); }
   .strengths { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sc-3); max-width: 46ch; }
   .strengths li { font-size: var(--sc-t-sm); padding-left: var(--sc-5); position: relative; }
@@ -199,7 +193,6 @@
   .hero-certs { display: flex; flex-wrap: wrap; gap: var(--sc-2); margin: var(--sc-1) 0 0 !important; }
   .hero-certs span { font-size: var(--sc-t-xs); border: 1px solid color-mix(in oklab, #ece8dd 28%, transparent); border-radius: 4px; padding: 2px 8px; color: #ece8dd; }
   @media (max-width: 760px) {
-    .log--half .log-head .log-l p { margin-left: 0; max-width: none; }
     .log--cards { background: var(--light); }
     .cards { grid-template-columns: 1fr; }
     .hero-certs { display: none; }
@@ -283,7 +276,7 @@
 <main id="top">
 
   <!-- A1 hero: the split, established. Greet cues so the landing screen is full. -->
-  <section data-sc-act="pin" data-sc-span="1" aria-label="Introduction">
+  <section data-sc-act="pin" data-sc-span="1.35" aria-label="Introduction">
     <div data-sc-stage>
       <div class="found w46">
         <div class="side" data-sc-cue="0 1 0 0">
@@ -310,13 +303,12 @@
   </section>
 
 
-  <!-- About: the original site's profile block, in the hero's 50/50 split. -->
-  <section class="log log--half" id="about" data-sc-act="flow" aria-labelledby="about-h">
+  <!-- About: heading on the dark column, profile and strengths on the light, same 30/70 split as Experience. -->
+  <section class="log" id="about" data-sc-act="flow" aria-labelledby="about-h">
     <div class="log-head">
-      <div class="log-l"><h2 id="about-h">About</h2>
-        <p>I'm a PMP-certified project manager with 7+ years of experience across software releases, construction, and IT and AV installations. I currently lead release delivery at Games Global for 12 enterprise clients in 7 regulated U.S. and Canadian markets, about 1,000 planned go-lives a year. Before that, I managed construction projects with $2M to $5M in active budget, and coordinated IT and AV installations.</p>
-      </div>
+      <div class="log-l"><h2 id="about-h">About</h2></div>
       <div class="log-r">
+        <p class="about-lead">I'm a PMP-certified project manager with 7+ years of experience across software releases, construction, and IT and AV installations. I currently lead release delivery at Games Global for 12 enterprise clients in 7 regulated U.S. and Canadian markets, about 1,000 planned go-lives a year. Before that, I managed construction projects with $2M to $5M in active budget, and coordinated IT and AV installations.</p>
         <h3 class="col-title">Core strengths</h3>
         <ul class="strengths">
           <li><b>Agile and Waterfall delivery.</b> Sprints for an automation team; phase-by-phase reviews on construction sites.</li>
@@ -467,35 +459,65 @@
 
 <script src="scrollcraft.js"></script>
 <script>
+  // Phones have no sideways wipe, so the hero does not hold there.
+  if (matchMedia('(max-width: 760px)').matches) document.querySelector('[data-sc-act]').setAttribute('data-sc-span', '1');
   ScrollCraft.mount(document.body);
 
-  // The divider sits on each section's column edge: 50% for the hero and the half-split sections
-  // (About), sliding to 30% with the scroll as the first full log section comes in; then the close sweeps it off.
+  // The divider never crosses text. While the hero is held, the line wipes from 50 to just past the
+  // hero's left text. Once the hero lets go, its left text fades as it scrolls up, then the line moves
+  // on to 30 before About's text comes into view. Contact sweeps it off at the end.
   (function () {
     var root = document.documentElement;
     var closeAct = document.querySelector('[data-close]');
     var board = document.getElementById('board');
     var divider = document.querySelector('.divider');
     var hero = document.querySelector('[data-sc-act]');
+    var heroSide = hero.querySelector('.found .side');
+    var aboutText = document.querySelector('#about .log-r');
     var logSecs = Array.prototype.slice.call(document.querySelectorAll('.log'));
-    var wideLogs = Array.prototype.slice.call(document.querySelectorAll('.log:not(.log--half)'));
+    var logLefts = Array.prototype.slice.call(document.querySelectorAll('.log .log-l'));
     var small = matchMedia('(max-width: 760px)');
     for (var i = 0; i < 65; i++) board.appendChild(document.createElement('i'));
 
     function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+    function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+
+    // Measured per screen size: where the hero's left text ends (as % of width), and how far the page
+    // scrolls after the hero lets go before About's text reaches the bottom of the screen.
+    var mid = 34, gap = 200;
+    function measure() {
+      var right = 0, w = document.createTreeWalker(heroSide, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) {
+        if (!n.textContent.trim()) continue;
+        var rg = document.createRange(); rg.selectNodeContents(n);
+        Array.prototype.forEach.call(rg.getClientRects(), function (q) { right = Math.max(right, q.right); });
+      }
+      Array.prototype.forEach.call(heroSide.querySelectorAll('a, .hero-certs span, img'), function (el) { right = Math.max(right, el.getBoundingClientRect().right); });
+      mid = Math.min(48, Math.max(31, right / innerWidth * 100 + 1.5));
+      var aTop = aboutText.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(aboutText).paddingTop);
+      gap = Math.max(60, aTop - innerHeight - (hero.offsetHeight - innerHeight));
+    }
+    measure();
+    addEventListener('resize', measure);
+    if (document.fonts) document.fonts.ready.then(measure);
 
     function frame() {
-      // Slide 50 -> 30 in step with the scroll while the first full log's heading comes up from the
-      // bottom of the screen, so the line is at 30 before that section's first row is visible.
-      var first = wideLogs[0], fr = first.getBoundingClientRect();
-      var headH = Math.max(first.querySelector('.log-head').getBoundingClientRect().bottom - fr.top, 1);
-      var range = Math.max(headH, innerHeight * 0.45);
-      var t = Math.min(1, Math.max(0, (innerHeight - headH + range - fr.top) / range));
-      var split = 50 - 20 * ease(t);
+      var split = 50, fade = 1;
+      if (!small.matches) {
+        var hold = Math.max(hero.offsetHeight - innerHeight, 1), after = scrollY - hold;
+        var a = ease(clamp01(scrollY / hold));
+        fade = 1 - clamp01(after / (gap * 0.45));
+        var b = ease(clamp01((after - gap * 0.5) / (gap * 0.45)));
+        split = 50 - (50 - mid) * a - (mid - 30) * b;
+      }
+      for (var k = 0; k < heroSide.children.length; k++) heroSide.children[k].style.opacity = fade < 1 ? fade.toFixed(3) : '';
       // Sweep the divider off as Contact scrolls in, so it is gone by the time the section reaches the top (also when jumped to from the menu).
       var ct = closeAct.getBoundingClientRect().top;
       if (ct < innerHeight) split *= 1 - ease(Math.min(1, (innerHeight - ct) / (innerHeight * 0.85)));
       root.style.setProperty('--split', split.toFixed(2));
+      // The dark-column headings fade as the Contact sweep starts, so the line never runs through them.
+      var colFade = small.matches || split >= 30 ? '' : (1 - clamp01((30 - split) / 2.5)).toFixed(3);
+      for (var m = 0; m < logLefts.length; m++) logLefts[m].style.opacity = colFade;
 
       divider.classList.toggle('gone', split < 1);
       divider.classList.toggle('in-hero', hero.getBoundingClientRect().bottom > innerHeight * 0.5);

@@ -208,10 +208,6 @@
   .card-tags { font-size: var(--sc-t-xs) !important; color: var(--light-soft); font-weight: 600; margin: var(--sc-1) 0 0 !important; }
   .pm-tags { font-size: var(--sc-t-xs); font-weight: 600; color: var(--sc-accent); letter-spacing: 0.02em; margin: 0 !important; }
   .card-link { margin-top: var(--sc-3) !important; }
-  .pillars { display: grid; gap: var(--sc-5); max-width: 52rem; }
-  .pillar { background: #1d3a36; border: 1px solid color-mix(in oklab, var(--light-ink) 12%, transparent); border-left: 3px solid var(--light-accent); border-radius: var(--sc-r-sm); padding: var(--sc-5); }
-  .pillar h3 { font-size: var(--sc-t-lg); font-weight: 700; margin: 0 0 var(--sc-2); }
-  .pillar p { font-size: var(--sc-t-sm); margin: 0; }
   .edu { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--light-ink); max-width: 46rem; }
   .edu li { display: flex; justify-content: space-between; gap: var(--sc-5); padding: var(--sc-3) 0; border-bottom: 1px solid color-mix(in oklab, var(--light-ink) 16%, transparent); font-size: var(--sc-t-sm); }
   .edu li span:last-child { color: var(--light-soft); white-space: nowrap; }
@@ -260,7 +256,7 @@
   .proj .log-r { padding-top: var(--sc-7); padding-bottom: var(--sc-7); }
   .proj .log-l { padding-top: var(--sc-7); }
   /* Headshot above the name in the hero. */
-  .headshot { display: block; width: clamp(88px, 4rem + 4vw, 136px); height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 22%; border-radius: 50%; border: 3px solid var(--sc-accent); margin-bottom: var(--sc-4); }
+  .headshot { display: block; width: clamp(88px, 4rem + 4vw, 136px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid var(--sc-accent); margin-bottom: var(--sc-4); }
   @media (max-height: 720px) { .headshot { width: 72px; margin-bottom: var(--sc-2); } }
   @media (max-width: 760px) { .headshot { position: absolute; top: 0; right: 0; width: 64px; margin: 0; border-width: 2px; } }
 </style>
@@ -290,7 +286,7 @@
     <div data-sc-stage>
       <div class="found w46">
         <div class="side" data-sc-cue="0 1 0 0.2">
-          <img class="headshot" src="headshot.jpg" width="480" height="603" alt="Yosef Bayen">
+          <img class="headshot" src="headshot.jpg" width="420" height="420" alt="Yosef Bayen">
           <h1 class="hero-name" data-sc-kinetic="lines">Yosef Bayen</h1>
           <p class="hero-title">Project Manager, PMP</p>
           <p>7+ years across software releases, construction and IT installations.</p>
@@ -327,35 +323,13 @@
           <li><b>Stakeholder management.</b> 8 to 12 people per project, from engineers to inspectors and vendors.</li>
           <li><b>Budget and vendor management (construction).</b> $2M to $5M in active construction budgets, purchase orders and scopes of work.</li>
           <li><b>Risk management and change approval.</b> Risk and issue logs, change approvals, and safety and building-code rules.</li>
+          <li><b>Process improvement and automation.</b> Designed and built 24 scheduled Python automations that replaced manual ticket and status work, then audited them.</li>
           <li><b>Intake management and capacity planning.</b> Redesigned how requests come in, with automated compliance checks, and plan the team's workload monthly.</li>
         </ul>
       </div>
     </div>
   </section>
 
-
-  <!-- What I do: three pillars, each with the numbers behind it. -->
-  <section class="log log--half" id="what-i-do" data-sc-act="flow" aria-labelledby="do-h">
-    <div class="log-head">
-      <div class="log-l"><h2 id="do-h">What I do</h2></div>
-      <div class="log-r">
-        <div class="pillars">
-          <article class="pillar" data-sc-in>
-            <h3>Release and delivery management</h3>
-            <p>I manage release delivery for 12 enterprise clients across 7 regulated U.S. and Canadian markets: about 1,000 planned go-lives a year across 346 products. In 2026 my markets grew from five U.S. states plus one Canadian province to six states plus the province, and the games and go-live days keep growing.</p>
-          </article>
-          <article class="pillar" data-sc-in>
-            <h3>Process improvement and automation</h3>
-            <p>I designed and built 24 scheduled Python automations that replaced manual ticket and status work, then audited them.</p>
-          </article>
-          <article class="pillar" data-sc-in>
-            <h3>Construction and field projects</h3>
-            <p>Before software, I managed a $2M to $5M multi-location roofing program for the Florida Department of Transportation over about 6 to 8 months, and coordinated factory-to-site IT and AV installations for high-profile clients.</p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Experience and education: every job, in the original site's order. -->
   <section class="log" id="experience" data-sc-act="flow" aria-labelledby="exp-h">
@@ -401,22 +375,22 @@
     </div>
 
     <article class="row" data-sc-in>
-      <div class="log-l"><span class="when">Games Global, 2023 to now</span><p class="pm-tags">Release management, stakeholder management</p><h3>About 1,000 launches a year, and none of the teams report to me.</h3><p>Every launch needs development, operations, testing and outside vendors to line up on the same date, and the number of markets, games and go-live days keeps growing.</p></div>
+      <div class="log-l"><span class="when">Games Global, 2023 to now</span><h3>Release management, stakeholder management</h3><p>About 1,000 launches a year. Every launch needs development, operations, testing and outside vendors to line up on the same date, and the number of markets, games and go-live days keeps growing.</p></div>
       <div class="log-r"><p class="proj-num"><strong>~1,000</strong> planned go-lives a year</p><p class="fix-line"><b>Decision:</b> I own the release calendar and every launch date, and report to the Head of US Delivery. I keep the teams lined up through planning, sprint meetings and the team request desk.</p><p class="fix-line fix-line--2"><b>Result:</b> 12 enterprise clients across 7 regulated U.S. and Canadian markets, with about 1,000 planned go-lives a year across 346 products.</p></div>
     </article>
 
     <article class="row" data-sc-in>
-      <div class="log-l"><span class="when">Games Global, Aug to Sep 2026</span><p class="pm-tags">Go-live planning, resource scheduling</p><h3>Launching our full games catalogue in a new regulated state.</h3><p>The market had no test copy, so every game went straight onto the live system. Each one had to be installed, tracked and given a due date before launch day. Then the launch date moved.</p></div>
+      <div class="log-l"><span class="when">Games Global, Aug to Sep 2026</span><h3>Go-live planning, resource scheduling</h3><p>Launching our full games catalogue in a new regulated state. The market had no test copy, so every game went straight onto the live system. Each one had to be installed, tracked and given a due date before launch day. Then the launch date moved.</p></div>
       <div class="log-r"><p class="proj-num"><strong>65</strong> game installs across 4 engineers in 5 working days</p><div class="board" id="board" role="img" aria-label="65 game installs, scheduled across 4 engineers in 5 working days"></div><p class="fix-line"><b>Decision:</b> with nothing to rehearse on, I set the standard every ticket followed, then planned and sequenced all 65 installs up front across 4 engineers in 5 working days.</p><p class="fix-line fix-line--2"><b>Result:</b> when the launch date moved, I re-planned and checked all 65 due dates. I then turned the setup into 4 reusable scripts for that market. <a class="story" href="case-market-launch.html" aria-label="Read the full story: new state launch">Read the full story</a></p></div>
     </article>
 
     <article class="row" data-sc-in>
-      <div class="log-l"><span class="when">Games Global, June 2026</span><p class="pm-tags">Risk mitigation, quality control</p><h3>I caught a silent failure in my automations before they went live.</h3><p>The health check only confirmed that a job ran, not that it did the right work. One scheduling job was doing nothing while the dashboard stayed green.</p></div>
+      <div class="log-l"><span class="when">Games Global, June 2026</span><h3>Risk mitigation, quality control</h3><p>I caught a silent failure in my automations before they went live. The health check only confirmed that a job ran, not that it did the right work. One scheduling job was doing nothing while the dashboard stayed green.</p></div>
       <div class="log-r"><p class="proj-num"><strong>350</strong> hidden errors, failures and crashes in the logs</p><p class="fix-line"><b>Decision:</b> I paused every automation before they went live, checked all 16 programs, and fixed the riskiest first.</p><p class="fix-line fix-line--2"><b>Result:</b> a daily health check and duplicate-ticket safeguards now run with the automations. <a class="story" href="case-automation-suite.html" aria-label="Read the full story: game update automation">Read the full story</a></p></div>
     </article>
 
     <article class="row" data-sc-in>
-      <div class="log-l"><span class="when">Primeview USA, 2019 to 2021</span><p class="pm-tags">Logistics, dependency management</p><h3>Every install depended on five handoffs.</h3><p>Factory, delivery, engineer travel, site readiness and building security all had to line up on the same day.</p></div>
+      <div class="log-l"><span class="when">Primeview USA, 2019 to 2021</span><h3>Logistics, dependency management</h3><p>Every install depended on five handoffs. Factory, delivery, engineer travel, site readiness and building security all had to line up on the same day.</p></div>
       <div class="log-r"><ul class="handoffs"><li><b>Factory</b> ship dates tracked</li><li><b>Delivery</b> materials scheduled to site</li><li><b>Travel</b> engineer flights booked</li><li><b>Readiness</b> site dependencies closed</li><li><b>Access</b> security cleared</li></ul><p class="fix-line"><b>Decision:</b> I confirmed each site was ready before releasing equipment or booking travel, rather than flying crews in on the original date.</p><p class="fix-line fix-line--2"><b>Result:</b> video display, cabling and integration installs for high-profile clients, coordinated from design through deployment. <a class="story" href="case-av-deployment.html" aria-label="Read the full story: display installations">Read the full story</a></p></div>
     </article>
   </section>
@@ -495,7 +469,7 @@
   ScrollCraft.mount(document.body);
 
   // The divider sits on each section's column edge: 50% for the hero and the half-split sections
-  // (About, What I do), 30% once a full log section reaches mid-screen; then the close sweeps it off.
+  // (About), 30% once a full log section reaches mid-screen; then the close sweeps it off.
   (function () {
     var root = document.documentElement;
     var closeAct = document.querySelector('[data-close]');
@@ -552,7 +526,7 @@
   (function () {
     var links = {};
     document.querySelectorAll('.topnav__links a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
-    var navFor = { about: 'about', 'what-i-do': 'about', projects: 'projects', experience: 'experience', 'work-log': 'projects', contact: 'contact' };
+    var navFor = { about: 'about', projects: 'projects', experience: 'experience', 'work-log': 'projects', contact: 'contact' };
     var key = null, parts = [];
     document.querySelectorAll('main > section').forEach(function (s) { if (s.id in navFor) key = navFor[s.id]; else if (s.id === 'top') key = null; parts.push([s, key]); });
     var current;

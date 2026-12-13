@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Checking and fixing the team's tracking board | Yosef Bayen</title>
-<meta name="description" content="I checked every item on the team's tracking board against the current status of its ticket, fixed 699 statuses after a second review, and caught and undid 114 of my own wrong updates.">
+<meta name="description" content="I checked every item on the team's tracking board against the current status of its ticket, fixed 699 statuses after a second review, and caught and undid 114 of my own wrong updates." data-fact-in="audit_fixed">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Checking the team's tracking board | Yosef Bayen">
-<meta property="og:description" content="I checked every item on the team's tracking board against the current status of its ticket, fixed 699 statuses after a second review, and caught and undid 114 of my own wrong updates.">
+<meta property="og:description" content="I checked every item on the team's tracking board against the current status of its ticket, fixed 699 statuses after a second review, and caught and undid 114 of my own wrong updates." data-fact-in="audit_fixed">
 <meta property="og:url" content="https://ybayen.github.io/case-board-audit.html">
 <meta property="og:image" content="https://ybayen.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,11 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='16' height='32' fill='%230e1c1b'/><rect x='16' width='16' height='32' fill='%2316302d'/><rect x='15' width='2' height='32' fill='%23f1c39c'/></svg>">
 <link rel="stylesheet" href="case.css">
 <style>
-.sample .strip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-.sample .strip span { padding: 0.35rem 0.7rem; border-radius: 6px; background: color-mix(in oklab, var(--ink) 6%, transparent); font-weight: 600; font-size: 0.8rem; }
+/* This page's strip is a touch larger than the shared one in case.css. */
+.sample .strip { margin-bottom: 1rem; }
+.sample .strip span { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
 .sample h3 { font-size: 0.9rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
 .sample .totals { margin-top: 0.5rem; font-size: 0.8rem; color: var(--soft); }
-.factsbox{list-style:none;padding:0;margin:0 0 2rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.92rem}.factsbox b{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -38,8 +38,8 @@
     </div>
     <div class="result">
       <div class="figures">
-        <div><strong>3,216</strong><span>items checked, plus 16,761 smaller tasks under them</span></div>
-        <div><strong>699</strong><span>status fixes, made and checked</span></div>
+        <div><strong><data data-fact="audit_items">3,216</data></strong><span>items checked, plus <data data-fact="audit_subtasks">16,761</data> smaller tasks under them</span></div>
+        <div><strong><data data-fact="audit_fixed">699</data></strong><span>status fixes, made and checked</span></div>
         <div><strong>114</strong><span>of my own wrong updates caught and undone</span></div>
         <div><strong>0</strong><span>records wrongly flagged as duplicates, out of 2,130 checked</span></div>
       </div>
@@ -51,8 +51,8 @@
       <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i><span>Board vs live status audit (sample)</span></div>
       <div class="screen-body" tabindex="0" role="region" aria-label="Sample screen, scrolls sideways">
         <div class="strip">
-          <span>3,216 items and 16,761 smaller tasks checked</span>
-          <span>699 status fixes</span>
+          <span><data data-fact="audit_items">3,216</data> items and <data data-fact="audit_subtasks">16,761</data> smaller tasks checked</span>
+          <span><data data-fact="audit_fixed">699</data> status fixes</span>
           <span>6 items moved to the right section</span>
           <span>114 of my own wrong updates undone</span>
         </div>
@@ -83,10 +83,10 @@
     <p class="sample-caption">Sample screen recreated for this page with made-up names and data. The real system is private. Totals in the text are real.</p>
   </section>
   <article class="case-body">
-    <ul class="factsbox">
+    <ul class="factsbox factsbox--row">
       <li><b>Role:</b> Project Manager, audit owner</li>
       <li><b>Dates:</b> August 2026 to September 2026</li>
-      <li><b>Scope:</b> 3,216 items and 16,761 smaller tasks in all nine sections of the board</li>
+      <li><b>Scope:</b> <data data-fact="audit_items">3,216</data> items and <data data-fact="audit_subtasks">16,761</data> smaller tasks in all nine sections of the board</li>
       <li><b>PM focus:</b> data quality audit, scope definition, quality control, root cause analysis</li>
     </ul>
     <section>
@@ -116,7 +116,7 @@
     <section>
       <h2>The result</h2>
       <ul>
-        <li>699 status fixes and 6 section moves are in place and checked.</li>
+        <li><data data-fact="audit_fixed">699</data> status fixes and 6 section moves are in place and checked.</li>
         <li>114 of my own wrong updates were found and undone.</li>
         <li>57 more items moved up to their correct status, and 77 items with no date were re-labelled correctly.</li>
         <li>The duplicate check covered 2,130 records and found 29 duplicates, with 0 records flagged by mistake.</li>

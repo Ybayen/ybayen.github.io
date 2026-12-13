@@ -82,3 +82,8 @@ p { margin: 0; text-wrap: pretty; }
 .top a { display: inline-block; padding: 11px 4px; margin: -11px -4px; }
 /* WCAG 1.4.8 AAA: keep lines under 80 characters */
 .sample-caption { max-width: 60ch; }
+
+/* Shared by the case pages: key-figures row (factsbox--row) and the sample-screen stat strip. */
+.factsbox--row{list-style:none;padding:0;margin:0 0 2rem;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.92rem}.factsbox--row b{color:var(--accent)}
+.sample .strip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+.sample .strip span { padding: 0.3rem 0.7rem; border-radius: 6px; background: color-mix(in oklab, var(--ink) 6%, transparent); font-weight: 600; }
